@@ -95,6 +95,8 @@ The helpers in `src/utils/` are plain functions with no React code, so they are 
 
 Explore the pages, trace one support case from `src/data/issue-seed.json` to the screen, and run `npm test` before making changes. The baseline has 26 unit tests; it does not include browser or end-to-end tests.
 
+Use the [repository investigation worksheet](workshop/REPOSITORY-INVESTIGATION.md) to practice exploring this or another codebase with Copilot.
+
 Three improvements are intentionally left for the workshop: case-insensitive support search, editing a support case's status, and tests for status updates. Support search is currently case-sensitive and case details are read-only. These are exercise boundaries, not setup failures; complete them together during the workshop rather than applying a prebuilt solution.
 
 All data stays local. The demo uses a fixed statement date of **November 28, 2026** for reproducible figures. Do not enter real customer information, banking details, or credentials.
