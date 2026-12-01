@@ -1,6 +1,6 @@
 # 🧰 Before the Workshop
 
-Prepare the environment, preserve the starter, and rehearse the connected demonstrations before delivery.
+Prepare the environment, preserve the starter, and practice the connected demonstrations before delivery.
 
 **Guides:** **[Before the Workshop](00-BEFORE-THE-WORKSHOP.md)** · [Demo 01: Ask](01-DEMO-01-ASK.md) · [Demo 02: Plan](02-DEMO-02-PLAN.md) · [Demo 03: Build](03-DEMO-03-BUILD.md) · [Demo 04: Verify](04-DEMO-04-VERIFY.md)
 
@@ -10,6 +10,7 @@ Prepare the environment, preserve the starter, and rehearse the connected demons
 ## 🧭 In this guide
 
 - [Workshop overview and starter gaps](#workshop-overview-and-starter-gaps)
+- [How to use these guides](#how-to-use-these-guides)
 - [Preparation and prerequisites](#before-the-workshop)
 - [Intentionally unfinished baseline](#must-stay-unfinished-in-the-baseline)
 - [Checkpoints and restoring](#checkpoints-and-restoring)
@@ -29,11 +30,30 @@ The baseline app is intentionally complete and polished, with **three gaps reser
 | Issue status cannot be changed | `src/App.jsx`, `src/utils/issues.js`, `src/components/IssueDetail.jsx` | Demos 02–03 |
 | No tests for status updates | `src/utils/*.test.js` | Demo 04 |
 
+## How to use these guides
+
+Each demonstration guide uses the same labels so you can follow it while sharing your screen:
+
+| Label | What it tells you |
+| --- | --- |
+| **Timing** / **Section time** | Elapsed minutes and the slide on screen. |
+| **Objective** | What learners should be able to do afterward. |
+| **Say** | Suggested talking points; adapt them to your own words. |
+| **Show / Do** | What to display or run, in order. |
+| **💬 Copy-ready Copilot prompt** | The exact prompt to paste into Copilot, with its purpose above it. |
+| **Expected result** | What a good outcome looks like. |
+| **Learner participation** | How learners take part. |
+| **Verification** | How to check the result against source code or observed behavior. |
+| **Troubleshooting** | What to do when something goes wrong or time runs short. |
+
+> [!TIP]
+> Copilot's responses vary between runs. Treat each expected result as a target to check against, not a guaranteed response.
+
 ---
 
 ## Before the workshop
 
-Prepare and rehearse in advance; do not make participants install everything during the four-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
+Prepare and practice in advance; do not make participants install everything during the four-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
 
 1. Open the public [Mona Bank repository](https://github.com/ps-copilot-sandbox/copilot-fundamentals-monabank). From a parent directory where `mona-bank-baseline` does not already exist, clone it and check the tools:
 
@@ -68,7 +88,7 @@ Prepare and rehearse in advance; do not make participants install everything dur
 
    `git status --short` should be empty; stop and inspect any changes before tagging. If `baseline` already exists, inspect it with `git show --no-patch baseline` rather than moving it. Do not assume the public repository's latest commit will always be the same baseline.
 6. Stop the reference clone's server with `Ctrl+C`. Keep that clone pristine and create a separate delivery clone using [Checkpoints and restoring](#checkpoints-and-restoring). In the new delivery folder run `npm ci`, `npm test`, `npm run build`, and `npm run dev`. Open the URL printed by this server and open **this delivery folder** in Copilot; use this same clone for the live improvement. Recheck the two Support searches and the read-only status there.
-7. Rehearse the full sequence and prepare screenshots of a repository map, a source-verified flow, and the successful search improvement. These are rehearsal artifacts, not pre-existing results. Confirm Copilot access, response times, setup, and timing: the 50-minute section allows five minutes for introductory slides, 35 minutes for Demo 01, and ten minutes for the checkpoint and improvement. Flag the Slide 14 duration mismatch described in [Demo 01's timing note](01-DEMO-01-ASK.md#section-02-timing--50-minutes-total) for later presentation review.
+7. Do a full practice run of the sequence in your delivery environment. Confirm Copilot access, response times, setup, and timing: the 50-minute section allows five minutes for introductory slides, 35 minutes for Demo 01, and ten minutes for the checkpoint and improvement, as described in [Demo 01's timing note](01-DEMO-01-ASK.md#section-02-timing--50-minutes-total). Results from a practice run help you prepare, but always observe the live results during delivery rather than presenting earlier ones as current.
 
 ---
 

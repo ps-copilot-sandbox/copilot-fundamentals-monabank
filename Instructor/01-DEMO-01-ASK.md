@@ -57,7 +57,7 @@ The three blocks are **0–5: introduction (Slides 10–13)**, **5–40: Demo 01
 | 47–49 | 16 | 4: confirm the improvement |
 | 49–50 | 16 | 5: Checkpoint 01B and transition |
 
-These are delivery targets, not rehearsed timings. **Slide 14 currently labels the live demonstration as 18 minutes.** This guide's expanded 35-minute instructional block includes setup, application and repository orientation, live Copilot exploration, source verification, and independent practice; its live mapping prompt is scheduled for seven minutes. The slide label and this allocation do not match: flag the mismatch for later PowerPoint review. Do not edit the presentation here.
+These are delivery targets; confirm them during your practice run. **Slide 14 labels the live demonstration as 18 minutes.** This guide's 35-minute instructional block adds setup, application and repository orientation, source verification, and independent practice around that live exploration; the live mapping prompt itself is scheduled for seven minutes. Follow the 35-minute allocation so the section still totals 50 minutes.
 
 The Slide 16 change is only case-insensitive Support search, not status editing. Later, **Demo 02 (Slide 23)** plans support-case status editing, **Demo 03 (Slide 30)** implements the reviewed plan, and **Demo 04 (Slide 35)** reviews, tests, and documents it.
 
@@ -75,7 +75,7 @@ The Slide 16 change is only case-insensitive Support search, not status editing.
 
 **Show / Do:** Present Slides 10–13 covering these concepts. Transition to the prepared repository and Slide 14; do not add another slide segment later.
 
-**Copy-ready prompt or command:** No prompt or command is needed for this introduction; the live prompt appears in the repository-mapping activity.
+**Copilot prompt:** None needed here; the first live prompt appears in the repository-mapping activity.
 
 **Expected result:** Learners understand that a conversation can begin read-only and become a supervised implementation only after review.
 
@@ -83,9 +83,7 @@ The Slide 16 change is only case-insensitive Support search, not status editing.
 
 **Verification:** Ask: “What can you do when Copilot's first answer is unclear?” Look for a focused follow-up and verification.
 
-**Troubleshooting / fallback:** If slides take longer than expected, shorten examples within the existing schedule rather than silently extending the section. Record any timing mismatch for review; there is no separate buffer.
-
-**Optional screenshot:** An introductory slide that illustrates conversational collaboration, if useful in rehearsal.
+**Troubleshooting / fallback:** If slides take longer than expected, shorten examples within the existing schedule rather than silently extending the section. Note any overrun and recover it in later segments; there is no separate buffer.
 
 ### 5–9 min — Get the project (Slide 14)
 
@@ -112,8 +110,6 @@ npm --version
 
 **Troubleshooting / fallback:** If a participant cannot install or run the app, have them follow the instructor's shared browser and source; pair them with a working participant for the worksheet. Resolve Node, network, or permissions after the session or while others continue. If Copilot opens the wrong folder, select the folder containing `package.json` and confirm it can read `src/App.jsx`; do not assume GitHub URL access means the local folder is open.
 
-**Optional screenshot:** GitHub **Code** menu and the README commands.
-
 ### 9–12 min — Tour the application (Slide 14)
 
 **Timing:** 3 minutes.
@@ -124,7 +120,7 @@ npm --version
 
 **Show / Do:** In the running app click **Dashboard** (balances, cash flow, insights), **Transactions** (transaction list and filters), **Accounts & Cards** (accounts and simulated card controls), then **Support** (case list, search and filters). Open a case to show its read-only details and close it. Leave Support visible; this is the workshop's primary scenario.
 
-**Copy-ready command:** No command or Copilot prompt is needed; use the local URL printed by `npm run dev`.
+**Command / prompt:** None needed; use the local URL printed by `npm run dev`.
 
 **Expected result:** Learners can distinguish four areas and see a Support case, its status, and the search/filter controls. No money moves and no real service is contacted.
 
@@ -132,9 +128,7 @@ npm --version
 
 **Verification:** Ask: “Which tool shows the running behavior, and which will help us investigate its implementation?” Listen for browser versus Copilot/source.
 
-**Troubleshooting / fallback:** Use the shared browser if a local server is unavailable; if the address fails, use Vite's printed URL and confirm the server is still running. A rehearsed screenshot may substitute if the instructor's app is unavailable; state that it is not a live result.
-
-**Optional screenshot:** Support list with a case detail open.
+**Troubleshooting / fallback:** Use the shared browser if a local server is unavailable; if the address fails, use Vite's printed URL and confirm the server is still running. If the instructor's app is also unavailable, walk through the page components in `src/pages/` instead and say that you are not showing live behavior.
 
 ### 12–17 min — Orient before prompting (Slide 14)
 
@@ -156,8 +150,6 @@ npm --version
 
 **Troubleshooting / fallback:** If file navigation is unfamiliar, use the repository tree or a file-name search and read the files together. Do not mistake `package.json` scripts or imports for proof of runtime behavior without following them.
 
-**Optional screenshot:** Repository tree beside `package.json` and `index.html`.
-
 ### 17–24 min — Live repository map (Slide 14)
 
 **Timing:** 7 minutes; strictly read-only.
@@ -168,7 +160,11 @@ npm --version
 
 **Show / Do:** In the GitHub Copilot App confirm the local Mona Bank folder is the active context. Paste the official prompt below into a conversation. Show how Copilot approaches the repository and read the answer selectively; do not accept or request edits. Choose at most one follow-up from the library below if time permits.
 
-**Copy-ready prompt — official opening prompt:**
+#### Official opening prompt: map the repository
+
+**Purpose:** Model a read-only request that gives beginner context, focuses on one workflow, and asks for file paths and function names you can verify.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 I'm new to this repository and have no prior knowledge of how it works. Act as an experienced developer helping me understand an unfamiliar codebase before making any changes. First, explain in simple terms what this application does, how it starts, and how its main components are organized. Then create a concise repository map showing the most important files, their responsibilities, and how they connect. Focus on one specific workflow: how support cases are loaded, filtered, and displayed on the Support page. Trace that workflow from the original data source through the relevant functions and components to what the user sees on screen. Reference actual file paths and function names so I can verify your explanation myself, and explain where important functions are defined and called. Avoid unnecessary technical jargon, clearly identify anything you're uncertain about, and finish by suggesting two useful follow-up questions that would deepen my understanding. Do not modify any code or implement improvements; this exercise is strictly about understanding the existing repository.
@@ -180,9 +176,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Verification:** A vague tree with no responsibilities, an invented backend/API, missing paths, unsupported claims, or an instruction to edit files is inadequate. Ask Copilot to cite the relevant source, open it, and compare. If an answer is too broad, narrow to the Support flow or a single function; ask for plain-language clarification. Treat confidence as a claim, not proof.
 
-**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use a previously rehearsed map or the reference below, clearly label it as a fallback, and continue within the scheduled time. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
-
-**Optional screenshot:** The repository map returned during rehearsal, with its referenced paths visible.
+**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use the verified reference below, clearly label it as a fallback, and continue within the scheduled time. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
 
 #### Verified Mona Bank reference for the instructor
 
@@ -202,7 +196,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Show / Do:** Open `index.html` → `src/main.jsx` → `src/App.jsx`; identify the JSON import and `issues` passed to `SupportPage`. Open `src/pages/SupportPage.jsx`, locate `filterIssues(issues, filters)` and the `IssueList` prop. Open `src/utils/filters.js` for the definition, then `src/components/IssueList.jsx` and `IssueCard.jsx` for rendering. Follow the input callback through `SearchField` and `IssueFilters` if time allows.
 
-**Copy-ready prompt:** If evidence is missing, use follow-up F in the library below; no code changes are permitted.
+**Copilot prompt:** If evidence is missing, use [F — Verify the explanation](#f--verify-the-explanation) from the follow-up library; no code changes are permitted.
 
 **Expected result:** Learners can point to at least one source-backed link in the chain, identify `filterIssues`' definition and call, and recognize that the list receives already-filtered cases.
 
@@ -211,8 +205,6 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 **Verification:** Ask: “Where are cases first imported, where are they filtered, and which component displays them?” Accept a correct explanation without requiring exact filename memorization.
 
 **Troubleshooting / fallback:** If a map invents a relationship, show the actual import or call and ask Copilot to correct the explanation. If it cannot access a file, inspect it directly in the local repository; use the verified reference, not an invented answer.
-
-**Optional screenshot:** The verified chain with a function definition and call visible.
 
 ### 29–39 min — Independent investigation (Slide 14)
 
@@ -224,7 +216,15 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Show / Do:** Open [10 Questions to Understand Any Repository with Copilot](../workshop/REPOSITORY-INVESTIGATION.md); demonstrate replacing a placeholder such as `[feature]` with `Support case search`. Keep the exercise read-only and give a two-minute warning.
 
-**Copy-ready prompt:** Learners copy two or three worksheet prompts; for example, question 5 with `[feature]` replaced by `Support case search`.
+#### Example worksheet prompt: trace a feature
+
+**Purpose:** Demonstrate how to adapt a worksheet prompt before learners choose two or three of their own. This is worksheet question 5 with `[feature]` replaced by `Support case search`.
+
+**💬 Copy-ready Copilot prompt**
+
+```text
+Trace Support case search from its original data source through the relevant functions and components to the behavior a user sees. Cite actual files, definitions, and call sites, and identify anything you cannot verify. Do not modify files.
+```
 
 **Expected result:** Each learner has a discovery, one follow-up question, and a source location or other evidence to share; responses will differ.
 
@@ -233,8 +233,6 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 **Verification:** Circulate and ask learners to show a path and the code supporting a claim. A useful explanation links behavior to evidence, not just a pasted response.
 
 **Troubleshooting / fallback:** If Copilot is unavailable, pair up or use the shared source and verified reference. If a learner falls behind, start with one worksheet question, ask one follow-up verbally, and verify one claim with a partner; mark the remaining investigation as incomplete and preserve the share-out at section minute 39.
-
-**Optional screenshot:** A learner's source-verified explanation, with permission and no personal data.
 
 ### 39–40 min — Share and transition (Slide 14)
 
@@ -246,7 +244,15 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Show / Do:** Invite one brief observation and point to the source file that supports it. Transition to Slide 15 without modifying code.
 
-**Copy-ready prompt:** If useful, offer this example follow-up: `Where is filterIssues defined and where is it called?`
+#### Example follow-up: find a definition and its caller
+
+**Purpose:** If useful, offer this short follow-up to show how a focused question produces evidence learners can check.
+
+**💬 Copy-ready Copilot prompt**
+
+```text
+Where is filterIssues defined and where is it called?
+```
 
 **Expected result:** Participants hear a claim and its evidence, such as a `filterIssues` call in `SupportPage`.
 
@@ -255,8 +261,6 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 **Verification:** Ask the speaker how the cited code supports their observation.
 
 **Troubleshooting / fallback:** If no one is ready, show one link in the verified reference above and invite learners to finish checking their own findings later.
-
-**Optional screenshot:** The source path supporting a participant's observation, with permission.
 
 ### 40–41 min — Checkpoint 01 (Slide 15)
 
@@ -268,7 +272,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Show / Do:** Show Slide 15. Ask learners to point to or describe the entry point, relevant Support files, the data flow, and the place where filtering happens. Accept navigation to a file rather than exact filename recall.
 
-**Copy-ready prompt:** For an example of a meaningful follow-up: `Where is filterIssues defined and where is it called?`
+**Copilot prompt:** None required. If learners need an example of a meaningful follow-up, point back to [the share-out follow-up](#example-follow-up-find-a-definition-and-its-caller).
 
 **Expected result:** Learners can explain that Mona Bank is a fictional banking app; locate `index.html` → `src/main.jsx` → `src/App.jsx`; and trace `src/data/issue-seed.json` → `App.jsx` → `SupportPage` → `filterIssues` in `src/utils/filters.js` → `IssueList`/`IssueCard`. They can locate these Support files, cite at least one source-verified claim, and formulate a useful follow-up.
 
@@ -278,13 +282,11 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Troubleshooting / fallback:** If the chain is unclear, point to one link in the verified reference and mark any remaining uncertainty for follow-up. Do not make edits or extend Section 02.
 
-**Optional screenshot:** Slide 15 with a source path used to support an answer.
-
 ### 41–50 min — First supervised improvement (Slide 16)
 
 **Timing:** 9 minutes: show the problem (1), ask for help (2), review and apply (3), confirm (2), and complete Checkpoint 01B (1).
 
-**Objective:** complete the required, supervised improvement to make Support-case text search case-insensitive through **Ask → Review → Apply → Confirm**. Work in the prepared delivery clone, not the pristine public starter. Keep this conversational: no formal plan or multi-file implementation exercise. Rehearse the timing and observe the actual results rather than assuming success.
+**Objective:** complete the required, supervised improvement to make Support-case text search case-insensitive through **Ask → Review → Apply → Confirm**. Work in the prepared delivery clone, not the pristine public starter. Keep this conversational: no formal plan or multi-file implementation exercise. Keep to the timing and observe the actual results rather than assuming success.
 
 #### Step 1 — Show the problem (41–42 min)
 
@@ -300,7 +302,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 4. Replace it with `Refund`: the starter should show zero cases and the empty state.
 5. Explain that the current comparisons in `src/utils/filters.js` are case-sensitive; the two inputs express the same search to a user but yield different results.
 
-**Copy-ready prompt or command:** No Copilot prompt yet; enter `refund` and `Refund` in the Support search field.
+**Copilot prompt:** None yet; enter `refund` and `Refund` in the Support search field.
 
 **Expected result:** The baseline demonstrates one result versus zero, with the other filters cleared.
 
@@ -318,7 +320,11 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Show / Do:** In the GitHub Copilot App, confirm the delivery clone is active and submit the prompt below. Read the suggested change in `matchesSearch` in `src/utils/filters.js`. Explain why this beginner prompt works: it describes an observable problem and desired outcome, constrains unrelated changes, asks for a small suggestion with an explanation, and keeps the learner responsible for review.
 
-**Copy-ready prompt:**
+##### Ask for a small, reviewable suggestion
+
+**Purpose:** Describe the observed problem and ask for an explanation and the smallest change, without editing files yet.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 On the Mona Bank Support page, searching for 'refund' finds a case, but searching for 'Refund' finds nothing. Help me understand why this happens and suggest the smallest code change to make the search case-insensitive. Keep the existing layout, data, and other filters unchanged. Show me the specific change you recommend and briefly explain why it works. Don't modify any files until I've reviewed your suggestion.
@@ -342,7 +348,11 @@ On the Mona Bank Support page, searching for 'refund' finds a case, but searchin
 
 If Copilot requests permission, read the request before approving it. Permission behavior varies by environment; review the suggestion and the resulting change even if no separate dialog appears.
 
-**Copy-ready follow-up:**
+##### Apply the reviewed change
+
+**Purpose:** Apply the suggestion only after the class has reviewed and accepted it, and see exactly what changed.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Apply that small change. Keep the rest of the application unchanged, and show me what you modified.
@@ -381,11 +391,9 @@ These existing helper tests do not establish case-insensitive behavior by themse
 
 **Learner participation:** Repeat the searches and filter check in a working delivery clone and explain what they observed.
 
-**Verification:** Confirm the same case appears for both searches, original capitalization remains, and the list and filter behave correctly. Do not infer success from Copilot's explanation or a screenshot.
+**Verification:** Confirm the same case appears for both searches, original capitalization remains, and the list and filter behave correctly. Do not infer success from Copilot's explanation or an earlier result.
 
 **Troubleshooting / fallback:** If results differ, reset the filters, confirm Vite is serving the edited clone, and inspect the comparison together. If an existing test fails, read the failure and ask Copilot to explain it; do not disable it or claim success. If the result cannot be confirmed, mark Checkpoint 01B incomplete and preserve the work for follow-up.
-
-**Optional screenshot:** After an actually successful rehearsal, capture both searches returning the same case and the reviewed diff or passing test result.
 
 #### Step 5 — Checkpoint 01B and transition (49–50 min)
 
@@ -395,7 +403,7 @@ These existing helper tests do not establish case-insensitive behavior by themse
 
 **Show / Do:** Point to the reviewed search change and confirmed browser result, then transition to Demo 02's planning activity for support-case status editing. Do not introduce or implement that feature here.
 
-**Copy-ready prompt or command:** No new prompt is needed; use the transition above.
+**Copilot prompt:** None needed; use the transition above.
 
 **Expected result:** **One small, reviewed, working improvement through conversational collaboration with Copilot.** Only confirm completion when the result was actually observed.
 
@@ -404,8 +412,6 @@ These existing helper tests do not establish case-insensitive behavior by themse
 **Verification:** Confirm the suggestion was understood, the diff was reviewed, and both searches and a filter were checked. If tests were skipped, say so; do not equate a skipped test run with a passing one.
 
 **Troubleshooting / fallback:** If implementation or verification is incomplete, say so and record the next action without extending the 50-minute section. Preserve the work before any recovery; do not erase it to meet the schedule.
-
-**Optional screenshot:** Capture the completed checkpoint only after the actual change and verification succeed.
 
 #### Preserve or restore after delivery
 
@@ -440,67 +446,115 @@ Select follow-ups according to the time available; do **not** run all eight live
 
 #### A — Understand the entry point
 
+**Purpose:** Practice following startup.
+
+**💬 Copy-ready Copilot prompt**
+
 ```text
 Walk me through what happens when this application starts. Begin at its entry point and explain how the main application and its pages are initialized. Reference the actual files involved.
 ```
 
-**Purpose / expected answer:** Practice following startup; expect `index.html`, `src/main.jsx`, and `src/App.jsx`, including hash-based page selection. **Facilitate:** Open the script tag and the `createRoot` call together.
+**Expected result:** `index.html`, `src/main.jsx`, and `src/App.jsx`, including hash-based page selection.
+
+**Facilitate:** Open the script tag and the `createRoot` call together.
 
 #### B — Trace a feature
+
+**Purpose:** Connect data, functions, and display.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Focus only on the Support page. Trace how support cases move from their original data source through filtering to the components that display them. Show the important functions and where they are called.
 ```
 
-**Purpose / expected answer:** Connect data, functions, and display; expect the JSON → `App` → `SupportPage` → `filterIssues` → `IssueList`/`IssueCard` chain. **Facilitate:** Have a learner find one import and one call.
+**Expected result:** The JSON → `App` → `SupportPage` → `filterIssues` → `IssueList`/`IssueCard` chain.
+
+**Facilitate:** Have a learner find one import and one call.
 
 #### C — Understand a function
+
+**Purpose:** Learn to inspect inputs, output, definition, and caller.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Explain the `filterIssues` function as though I am encountering this code for the first time. What inputs does it receive, what does it return, where is it defined, and which part of the application calls it? Reference the relevant source code.
 ```
 
-**Purpose / expected answer:** Learn to inspect inputs, output, definition, and caller; expect an issues array and filter values, a filtered array, `src/utils/filters.js`, and `SupportPage`. **Facilitate:** Compare the explanation with the function body and call site.
+**Expected result:** An issues array and filter values, a filtered array, `src/utils/filters.js`, and `SupportPage`.
+
+**Facilitate:** Compare the explanation with the function body and call site.
 
 #### D — Understand user interactions
+
+**Purpose:** Connect an input event to state and visible output.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 When someone types into the Support search field, what happens behind the scenes? Trace the user input through state, filtering logic, and the rendered results. Identify the files involved.
 ```
 
-**Purpose / expected answer:** Connect an input event to state and visible output; expect `SearchField` → `IssueFilters` → `SupportPage`'s `updateFilter`/state → `filterIssues` → `IssueList`. **Facilitate:** Trace callbacks in both directions rather than assuming the input filters the list itself.
+**Expected result:** `SearchField` → `IssueFilters` → `SupportPage`'s `updateFilter`/state → `filterIssues` → `IssueList`.
+
+**Facilitate:** Trace callbacks in both directions rather than assuming the input filters the list itself.
 
 #### E — Compare implementations
+
+**Purpose:** Find an existing contrast, not a solution to apply blindly.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Compare how searching works on the Support page and the Transactions page. Which functions and files are involved, and what differences can you identify in their implementations?
 ```
 
-**Purpose / expected answer:** Find an existing contrast, not a solution to apply blindly; Support's `matchesSearch` checks title/description/ID with case-sensitive `includes`, whereas `filterTransactions` trims and lowercases query and merchant/memo. **Facilitate:** Open both helpers and discuss the different fields.
+**Expected result:** Support's `matchesSearch` checks title/description/ID with case-sensitive `includes`, whereas `filterTransactions` trims and lowercases query and merchant/memo.
+
+**Facilitate:** Open both helpers and discuss the different fields.
 
 #### F — Verify the explanation
+
+**Purpose:** Separate evidence from assumptions.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Review your previous explanation and identify the specific code that supports each major claim. Separate anything directly verified in the repository from assumptions or uncertain conclusions.
 ```
 
-**Purpose / expected answer:** Separate evidence from assumptions; expect specific paths and code references, including explicit uncertainty. **Facilitate:** Open one cited location and challenge a claim not supported there.
+**Expected result:** Specific paths and code references, including explicit uncertainty.
+
+**Facilitate:** Open one cited location and challenge a claim not supported there.
 
 #### G — Investigate tests
+
+**Purpose:** Understand evidence and its limits.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Locate the tests related to the Support page's filtering behavior. Explain what they verify, how they can be run, and what behavior the existing tests may not cover.
 ```
 
-**Purpose / expected answer:** Understand evidence and its limits; expect `src/utils/filters.test.js`, `npm test`, and the missing case-insensitivity coverage. These are helper tests, not browser tests. **Facilitate:** Match one test to a behavior and identify an untested scenario.
+**Expected result:** `src/utils/filters.test.js`, `npm test`, and the missing case-insensitivity coverage. These are helper tests, not browser tests.
+
+**Facilitate:** Match one test to a behavior and identify an untested scenario.
 
 #### H — Determine what matters next
+
+**Purpose:** Practice prioritizing gaps.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Based on our investigation so far, what are the three most useful questions I should investigate next to better understand this application? Explain why each question matters.
 ```
 
-**Purpose / expected answer:** Practice prioritizing gaps; expect three contextual questions with reasons, not claims that uninspected behavior is known. **Facilitate:** Let learners choose one and explain why it matters.
+**Expected result:** Three contextual questions with reasons, not claims that uninspected behavior is known.
+
+**Facilitate:** Let learners choose one and explain why it matters.
 
 ---
 

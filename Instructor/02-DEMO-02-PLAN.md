@@ -44,13 +44,17 @@ Turn the next Support improvement into a reviewed, testable plan before delegati
 
 ### Prepare the class: context and planning (0–20 min)
 
-**Objective:** choose enough relevant context to produce a reviewable plan, without treating Copilot's first answer as authoritative.
+**Objective:** Choose enough relevant context to produce a reviewable plan, without treating Copilot's first answer as authoritative.
 
 **Say:** "Our search change was local. Changing case status affects a shared collection, the detail view, filters, and counts. We will first agree on what success means, then ask Copilot to propose how to get there."
 
-**Show / do:** On Slides 19–20, contrast the relevant Support files with unrelated banking pages. On Slide 21, explain that a plan is a proposal, not permission to implement. On Slide 22, introduce **Goal + Code + Constraints + Definition of Done**.
+**Show / Do:** On Slides 19–20, contrast the relevant Support files with unrelated banking pages. On Slide 21, explain that a plan is a proposal, not permission to implement. On Slide 22, introduce **Goal + Code + Constraints + Definition of Done**.
 
-**Copy-ready task template:** Fill the placeholders with the class; it is a brief, not an instruction to edit files.
+#### Build a reusable task brief
+
+**Purpose:** Fill the placeholders with the class to turn a feature idea into a reviewable request. It asks for a plan, not file edits.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Goal: [what users should be able to do]
@@ -60,13 +64,19 @@ Definition of Done: [observable behavior and verification]
 Output: a reviewable implementation plan only; do not modify files.
 ```
 
-**Participants:** suggest one item for each field and explain why it is relevant. **Expected:** a scoped brief that names the Support state and observable outcomes.
+**Learner participation:** Suggest one item for each field and explain why it is relevant.
 
-**Verify:** ask which parts of the brief are supported by the repository and which still need investigation. **Troubleshooting:** if the class proposes a database or redesign, return to the local-state constraint. **Optional screenshot:** the completed brief, if readable.
+**Expected result:** A scoped brief that names the Support state and observable outcomes.
+
+**Verification:** Ask which parts of the brief are supported by the repository and which still need investigation.
+
+**Troubleshooting:** If the class proposes a database or redesign, return to the local-state constraint.
 
 ### Demo 02 — Plan the Next Improvement (Slide 23; 22 minutes)
 
-**Learning objective:** use Copilot to develop and critically review a structured implementation plan before changing multiple files. **Deliverable:** a reviewed plan, with **no code modifications** during this demo.
+**Learning objective:** Use Copilot to develop and critically review a structured implementation plan before changing multiple files.
+
+**Deliverable:** A reviewed plan, with **no code modifications** during this demo.
 
 **Instructor preparation:** Start in the delivery working copy from Section 02. In Support, clear the filters and confirm that both `refund` and `Refund` find `SUP-1039` after the earlier search improvement. If it is incomplete, identify that dependency and use a separately prepared checkpoint only if one exists; do not silently claim it was completed. Open the repository and the Copilot experience available to your participants. A planning or read-only mode is useful if available, but mode names and controls vary.
 
@@ -78,7 +88,7 @@ The starter does **not** contain `updateIssueStatus`. A pure `updateIssueStatus(
 
 **Say:** "Let's define the outcome and the boundaries before we ask for a solution. What must change, and what must remain exactly as it is?"
 
-**Show / do:** On the Support page, open a case and point out its displayed status; then show the shared state and the read-only detail component. Record the starting Git status and both unstaged and staged diffs so you can compare them after planning:
+**Show / Do:** On the Support page, open a case and point out its displayed status; then show the shared state and the read-only detail component. Record the starting Git status and both unstaged and staged diffs so you can compare them after planning:
 
 ```bash
 git status --short --branch
@@ -89,39 +99,57 @@ git diff --cached
 
 An uncommitted Demo 01 search change can legitimately appear here. Preserve it; investigate any unexpected changes rather than discarding them.
 
-**Participants:** complete the task template. **Expected:** allow an existing case to change to `Open`, `In Progress`, or `Resolved`, affecting only that case while preserving all other fields and cases. The detail view, list, filters, Support summaries, navigation count, and earlier case-insensitive search must remain consistent and accessible.
+**Learner participation:** Complete the task template.
 
-**Verify:** the class explicitly excludes a backend, database, authentication, persistence after reload, extra state-management frameworks, real banking functionality, and unrelated redesign. **Troubleshooting:** if the scope expands, restate those exclusions and observable acceptance criteria. **Optional screenshot:** the scoped task brief.
+**Expected result:** Allow an existing case to change to `Open`, `In Progress`, or `Resolved`, affecting only that case while preserving all other fields and cases. The detail view, list, filters, Support summaries, navigation count, and earlier case-insensitive search must remain consistent and accessible.
+
+**Verification:** The class explicitly excludes a backend, database, authentication, persistence after reload, extra state-management frameworks, real banking functionality, and unrelated redesign.
+
+**Troubleshooting:** If the scope expands, restate those exclusions and observable acceptance criteria.
 
 #### 2. Ask Copilot for a plan (section time 25–33 min; 8 minutes)
 
 **Say:** "Copilot can help us investigate and propose a plan, but we will compare that proposal with the actual code."
 
-**Show / do:** Submit the prompt in the available Copilot chat or planning experience; watch that it investigates rather than editing. If it asks for permission to modify files or execute a command that changes them, stop or decline and clarify that this is planning only.
+**Show / Do:** Submit the prompt in the available Copilot chat or planning experience; watch that it investigates rather than editing. If it asks for permission to modify files or execute a command that changes them, stop or decline and clarify that this is planning only.
 
-**Copy-ready prompt:**
+##### Request a structured implementation plan
+
+**Purpose:** Ask Copilot to investigate the actual code and propose a plan, without making any changes.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 We've finished exploring the Mona Bank repository. I want to plan a new feature before writing code. Right now, users can view Support cases and their statuses but cannot change them. Help me plan a feature that allows users to update an existing case to Open, In Progress, or Resolved. Inspect the relevant source files and explain how this feature should fit into the current architecture. Create a structured implementation plan covering the files and components involved, implementation steps, acceptance criteria, important edge cases, and how we should test the result. Preserve existing search, filters, summaries, navigation counts, and unrelated case data. Use the existing React state structure without adding a backend or persistent storage. Clearly distinguish existing code from functionality that would need to be created. Do not modify files or implement code. This is planning only.
 ```
 
-**Participants:** identify a cited path and find it in the repository. **Expected:** an ordered proposal tied to real files, explicit acceptance criteria, edge cases, and verification steps—not implemented code.
+**Learner participation:** Identify a cited path and find it in the repository.
 
-**Verify:** open at least one referenced file and compare the claim with its contents. **Troubleshooting:** if Copilot invents a file or helper, ask it to cite actual code and label new functionality as proposed. If the response is slow, use the fallback outline below rather than presenting it as Copilot output. **Optional screenshot:** the response showing implementation steps, Mona Bank paths, and acceptance criteria.
+**Expected result:** An ordered proposal tied to real files, explicit acceptance criteria, edge cases, and verification steps—not implemented code.
+
+**Verification:** Open at least one referenced file and compare the claim with its contents.
+
+**Troubleshooting:** If Copilot invents a file or helper, ask it to cite actual code and label new functionality as proposed. If the response is slow, use the fallback outline below rather than presenting it as Copilot output.
 
 #### 3. Review and improve the plan (section time 33–38 min; 5 minutes)
 
 **Say:** "A plan is still generated output. We own the requirements and need to find the assumptions before handing it to an agent."
 
-**Show / do:** Ask the follow-up, then compare its response to the starter and the class's brief.
+**Show / Do:** Ask the follow-up, then compare its response to the starter and the class's brief.
 
-**Copy-ready prompt:**
+##### Review the plan against the repository
+
+**Purpose:** Surface missing requirements, incorrect assumptions, unnecessary changes, and edge cases before anything is approved.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Review your proposed plan against the existing repository. Identify missing requirements, incorrect assumptions, unnecessary changes, dependencies, and important edge cases. Explain any adjustments you recommend before implementation. Do not modify code.
 ```
 
-**Participants:** find one missing requirement, questionable assumption, or unnecessary change. **Expected:** the reviewed plan addresses:
+**Learner participation:** Find one missing requirement, questionable assumption, or unnecessary change.
+
+**Expected result:** The reviewed plan addresses:
 
 - A React state update and callbacks from the state owner to an accessible, keyboard-operable status control in the detail view. A small pure function or equivalent testable logic is acceptable; do not require a particular helper.
 - Only the selected ID changes; other cases and non-status fields remain intact. Existing arrays and objects must not be mutated inappropriately.
@@ -130,45 +158,63 @@ Review your proposed plan against the existing repository. Identify missing requ
 - The earlier case-insensitive search remains correct. If an updated case no longer matches the active status filter, it leaves the filtered list; decide explicitly what should happen to an already open detail view. The starter currently selects the detail from the full collection, not the filtered list.
 - Focused tests and manual UI checks cover acceptance criteria and regressions. Local state resets on reload.
 
-**Verify:** trace a proposed callback from the detail view back to `App.jsx`, and ask which requirement proves unrelated data is preserved. **Troubleshooting:** remove unnecessary dependencies, backend or persistence proposals, and unrelated refactoring; add omitted acceptance criteria before approval. **Optional screenshot:** a focused, legible portion of the review.
+**Verification:** Trace a proposed callback from the detail view back to `App.jsx`, and ask which requirement proves unrelated data is preserved.
+
+**Troubleshooting:** Remove unnecessary dependencies, backend or persistence proposals, and unrelated refactoring; add omitted acceptance criteria before approval.
 
 #### 4. Finalize and carry the plan forward (section time 38–42 min; 4 minutes)
 
 **Say:** "The next agent needs the plan we actually reviewed, not a new feature description or an assumed memory of this chat."
 
-**Show / do:** Request the checklist, inspect it against the agreed decisions, and approve or correct it with the class.
+**Show / Do:** Request the checklist, inspect it against the agreed decisions, and approve or correct it with the class.
 
-**Copy-ready prompt:**
+##### Turn the plan into an implementation checklist
+
+**Purpose:** Produce the ordered, approved plan that Demo 03 will hand to an implementation agent.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
 Summarize our reviewed plan as an ordered implementation checklist. Include the affected files, intended behavior, acceptance criteria, and verification steps. Make it clear enough for an implementation agent to follow in the next demonstration. Do not implement anything.
 ```
 
-**Participants:** check that the final checklist retains the agreed constraints and edge-case decisions. **Expected:** one approved, ordered plan with affected files, acceptance criteria, and verification steps.
+**Learner participation:** Check that the final checklist retains the agreed constraints and edge-case decisions.
 
-**Verify:** copy the **exact approved plan** into a durable note outside the starter repository, or another participant-controlled location, and keep it available for Demo 03. If a new Copilot session is needed, paste the complete approved plan into that session before the implementation prompt. A Git tag records a commit, not an uncommitted plan or other working-tree changes.
+**Expected result:** One approved, ordered plan with affected files, acceptance criteria, and verification steps.
 
-**Troubleshooting:** if the checklist dropped a decision, correct it before approving and copying it. For a legible Slide 23 screenshot, use this optional prompt to create a display summary; retain the full approved plan as the handoff:
+**Verification:** Copy the **exact approved plan** into a durable note outside the starter repository, or another participant-controlled location, and keep it available for Demo 03. If a new Copilot session is needed, paste the complete approved plan into that session before the implementation prompt. A Git tag records a commit, not an uncommitted plan or other working-tree changes.
+
+**Troubleshooting:** If the checklist dropped a decision, correct it before approving and copying it.
+
+##### Optional: summarize the approved plan at a glance
+
+**Purpose:** Condense the approved plan into four steps and three acceptance criteria so learners can see the whole approach at once and check it against the decisions they made. Use it only after the complete plan has been reviewed and approved, and only if time allows; it should not extend the 22-minute demonstration.
+
+**💬 Copy-ready Copilot prompt**
 
 ```text
-Summarize the approved plan for display, keeping its requirements, exclusions, file paths, decisions, acceptance criteria, and verification steps unchanged. Do not modify files.
+Summarize our reviewed plan as four concise, ordered implementation steps, showing the actual affected files and proposed changes. Include three clear acceptance criteria. Format the result as a compact, presentation-friendly Markdown plan. Clearly label everything as proposed work, not completed implementation. Preserve the decisions, requirements, and exclusions from our approved plan. Do not modify any files.
 ```
 
-**Optional screenshot:** capture the compact summary only if the paths, steps, and acceptance criteria remain readable; do not imply that it replaces the full plan.
+> [!IMPORTANT]
+> The display summary does not replace the detailed approved plan. Preserve the complete plan for Demo 03. If four steps would omit essential requirements, keep the complete plan separately and identify which details the display summary excludes.
 
 ### Checkpoint 02 and transition (section time 42–45 min)
 
-**Objective / expected:** a reviewed implementation plan with scope, affected files, acceptance criteria, and verification steps; **no code changed during Demo 02**.
+**Objective / expected:** A reviewed implementation plan with scope, affected files, acceptance criteria, and verification steps; **no code changed during Demo 02**.
 
 **Say:** "We have a plan we can review and hand off. Building is the next stage, and we will still supervise the result."
 
-**Show / do:** Re-run `git status --short --branch`, `git diff`, and `git diff --cached`; compare with the recorded starting state, including untracked files. Confirm the full plan is accessible. **Participants:** name one acceptance criterion and one exclusion.
+**Show / Do:** Re-run `git status --short --branch`, `git diff`, and `git diff --cached`; compare with the recorded starting state, including untracked files. Confirm the full plan is accessible.
 
-**Verify / recovery:** if the working tree changed unexpectedly, inspect the diff and preserve the learner's work; do not blindly revert it. Resolve the unintended change with its owner or use a separate known starting copy. **Optional screenshot:** the approved plan, not an assumed implementation.
+**Learner participation:** Name one acceptance criterion and one exclusion.
 
-**Fallback plan outline — instructor-authored, not a validated Copilot response:** identify `App.jsx` as the shared-state owner; inspect `SupportPage.jsx` and the detail/list components; plan a callback and accessible status control; consider a testable update helper or equivalent; preserve case data, search, filters, and derived counts; decide invalid-ID/status and filtered-detail behavior; verify with focused tests and a manual UI workflow. Use this outline only to keep the discussion moving, review it with learners, and save the resulting approved plan for Demo 03.
+**Verification / recovery:** If the working tree changed unexpectedly, inspect the diff and preserve the learner's work; do not blindly revert it. Resolve the unintended change with its owner or use a separate known starting copy.
 
-**Rehearsal:** **TBD — DEMO VALIDATION REQUIRED** for Copilot output, timing, screenshot readability, and the handoff in the delivery environment.
+**Fallback plan outline (instructor-authored, not Copilot output):** identify `App.jsx` as the shared-state owner; inspect `SupportPage.jsx` and the detail/list components; plan a callback and accessible status control; consider a testable update helper or equivalent; preserve case data, search, filters, and derived counts; decide invalid-ID/status and filtered-detail behavior; verify with focused tests and a manual UI workflow. Use this outline only to keep the discussion moving, review it with learners, and save the resulting approved plan for Demo 03.
+
+> [!TIP]
+> Before delivery, run this demo end to end in your own environment to confirm Copilot's planning behavior, the timing, and the handoff of the approved plan to Demo 03.
 
 ---
 
