@@ -14,7 +14,7 @@ The baseline app is intentionally complete and polished, with **three gaps reser
 
 ## Before the workshop
 
-Prepare and rehearse in advance; do not make participants install everything during the four-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
+Prepare and rehearse in advance; do not make participants install everything during the three-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
 
 1. Open the public [Mona Bank repository](https://github.com/ps-copilot-sandbox/copilot-fundamentals-monabank). From a parent directory where `mona-bank-baseline` does not already exist, clone it and check the tools:
 
@@ -49,7 +49,7 @@ Prepare and rehearse in advance; do not make participants install everything dur
 
    `git status --short` should be empty; stop and inspect any changes before tagging. If `baseline` already exists, inspect it with `git show --no-patch baseline` rather than moving it. Do not assume the public repository's latest commit will always be the same baseline.
 6. Stop the reference clone's server with `Ctrl+C`. Keep that clone pristine and create a separate delivery clone using **Checkpoints and restoring**. In the new delivery folder run `npm ci`, `npm test`, `npm run build`, and `npm run dev`. Open the URL printed by this server and open **this delivery folder** in Copilot; use this same clone for the live improvement. Recheck the two Support searches and the read-only status there.
-7. Rehearse the full sequence and prepare screenshots of a repository map, a source-verified flow, and the successful search improvement. These are rehearsal artifacts, not pre-existing results. Confirm Copilot access, response times, setup, and the timing against the current slides. The supplied 50-minute schedule does not establish any duration printed on the slides: flag discrepancies for review; do not silently change the presentation.
+7. Rehearse the full sequence and prepare screenshots of a repository map, a source-verified flow, and the successful search improvement. These are rehearsal artifacts, not pre-existing results. Confirm Copilot access, response times, setup, and the timing against the current slides. Allow approximately five minutes for the initial slides within the 50-minute section, leaving 45 minutes for the demonstration and activities. If any printed slide duration conflicts, flag it for review; do not silently change the presentation.
 
 ---
 
@@ -57,25 +57,50 @@ Prepare and rehearse in advance; do not make participants install everything dur
 
 **Goal:** teach a repeatable way to investigate an unfamiliar repository with Copilot, verify its explanations, and only then make a small supervised improvement. Mona Bank is the default example; with another suitable repository, substitute its setup, entry point, one observable feature, evidence, and a comparably small improvement.
 
-### Section 02 timing — 50 minutes
+### Section 02 timing — 50 minutes total
 
-| Time | Activity | Slide / focus |
-| --- | --- | --- |
-| 0–4 | Get the project and show setup | Preparation walkthrough |
-| 4–7 | Tour Mona Bank | Browser behavior |
-| 7–11 | Orient in an unfamiliar repository | Purpose, structure, and evidence |
-| 11–18 | Live repository-mapping prompt | Slide 15: Demo 01 — Understand the Starter |
-| 18–22 | Validate the map in source | Slide 15: read-only verification |
-| 22–32 | Independent worksheet investigation | Read-only practice |
-| 32–35 | Discuss findings and Checkpoint 01 | Slide 16: I Understand the Code |
-| 35–45 | First supervised improvement | Slide 17: case-insensitive Support search |
-| 45–50 | Questions, troubleshooting, and buffer | Recovery and next steps |
+The initial slides take approximately **5 minutes**, leaving **45 minutes** for the demo, learner activities, and buffer. All activity headings below use elapsed time from the start of Section 02, not from the start of the demo.
 
-These are delivery targets, not rehearsed timings. Cover the existing Section 02 ideas about interaction styles at 7–11, conversational collaboration and writing better requests at 11–18, and supervised implementation at 35–45; integrate the corresponding slides into those windows, not as extra activities. Slide 15 is read-only, Slide 16 checks understanding, and the first code change belongs to Slide 17. Compare the table with the actual deck during rehearsal; any different printed duration requires review. This guide does not change the presentation or later demonstration objectives.
+| Section elapsed | Demo elapsed | Activity | Slide / focus |
+| --- | --- | --- | --- |
+| 0–5 | — | Initial instructional slides | Interaction styles, conversation, and better requests |
+| 5–8 | 0–3 | Get the project and show setup | Preparation walkthrough |
+| 8–11 | 3–6 | Tour Mona Bank | Browser behavior |
+| 11–14 | 6–9 | Orient in an unfamiliar repository | Purpose, structure, and evidence |
+| 14–20 | 9–15 | Live repository-mapping prompt | Slide 15: Demo 01 — Understand the Starter |
+| 20–23 | 15–18 | Validate the map in source | Slide 15: read-only verification |
+| 23–33 | 18–28 | Independent worksheet investigation | Read-only practice |
+| 33–36 | 28–31 | Discuss findings and Checkpoint 01 | Slide 16: I Understand the Code |
+| 36–46 | 31–41 | First supervised improvement | Slide 17: case-insensitive Support search |
+| 46–50 | 41–45 | Questions, troubleshooting, and buffer | Recovery and next steps |
 
-### 0–4 min — Get the project
+These are delivery targets, not rehearsed timings. Cover the existing Section 02 slides on interaction styles, conversational collaboration, and better requests in the first five minutes, then reinforce those concepts during the demo. Slide 15 is read-only, Slide 16 checks understanding, and the first code change belongs to Slide 17. Compare the table with the actual deck during rehearsal; any different printed duration requires review. This guide does not change the presentation or later demonstration objectives.
 
-**Timing:** 4 minutes; environment setup is completed before class.
+### 0–5 min — Initial instructional slides
+
+**Timing:** Approximately 5 minutes within the 50-minute Section 02; this is before the 45-minute demo.
+
+**Objective:** introduce interaction styles, conversational collaboration, and the ingredients of an effective request.
+
+**Say:** “Choose an interaction style that fits your goal, give Copilot useful context and a clear task, and refine the conversation with focused follow-up questions. We will verify its answers before asking it to change anything.”
+
+**Show / Do:** Present the existing introductory Section 02 slides covering these concepts. Transition to the prepared repository before beginning Slide 15; do not add another slide segment later.
+
+**Copy-ready prompt or command:** No prompt or command is needed for this introduction; the live prompt appears in the repository-mapping activity.
+
+**Expected result:** Learners understand that a conversation can begin read-only and become a supervised implementation only after review.
+
+**Learner participation:** Invite learners to identify one detail that would make a request clearer, such as context or a desired output.
+
+**Verification:** Ask: “What can you do when Copilot's first answer is unclear?” Look for a focused follow-up and verification.
+
+**Troubleshooting / fallback:** If slides take longer than expected, keep the section within 50 minutes by shortening examples or buffer, rather than silently extending it; note any timing mismatch for review.
+
+**Optional screenshot:** An introductory slide that illustrates conversational collaboration, if useful in rehearsal.
+
+### 5–8 min — Get the project
+
+**Timing:** 3 minutes; environment setup is completed before class.
 
 **Objective:** recognize how to obtain, prepare, and open the same project in a browser and Copilot.
 
@@ -100,7 +125,7 @@ npm --version
 
 **Optional screenshot:** GitHub **Code** menu and the README commands.
 
-### 4–7 min — Tour the application
+### 8–11 min — Tour the application
 
 **Timing:** 3 minutes.
 
@@ -122,9 +147,9 @@ npm --version
 
 **Optional screenshot:** Support list with a case detail open.
 
-### 7–11 min — Orient before prompting
+### 11–14 min — Orient before prompting
 
-**Timing:** 4 minutes.
+**Timing:** 3 minutes.
 
 **Objective:** practice the initial questions experienced developers ask and relate interaction styles to the task.
 
@@ -144,9 +169,9 @@ npm --version
 
 **Optional screenshot:** Repository tree beside `package.json` and `index.html`.
 
-### 11–18 min — Live repository map (Slide 15)
+### 14–20 min — Live repository map (Slide 15)
 
-**Timing:** 7 minutes; strictly read-only.
+**Timing:** 6 minutes; strictly read-only.
 
 **Objective:** model a useful request and an iterative conversation, not a one-shot answer.
 
@@ -166,7 +191,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Verification:** A vague tree with no responsibilities, an invented backend/API, missing paths, unsupported claims, or an instruction to edit files is inadequate. Ask Copilot to cite the relevant source, open it, and compare. If an answer is too broad, narrow to the Support flow or a single function; ask for plain-language clarification. Treat confidence as a claim, not proof.
 
-**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use a previously rehearsed map or the reference below, clearly label it as a fallback, and continue; reserve troubleshooting for 45–50. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
+**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use a previously rehearsed map or the reference below, clearly label it as a fallback, and continue; reserve troubleshooting for 46–50. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
 
 **Optional screenshot:** The repository map returned during rehearsal, with its referenced paths visible.
 
@@ -178,9 +203,9 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 - **Display and interaction:** `SupportPage` passes filters and `updateFilter` to `IssueFilters`; `IssueFilters` passes the query to `SearchField`, whose input change sends the new value back through `onChange`. The parent updates state, React renders again, and the page passes `visibleIssues` to `IssueList`, which displays `IssueCard` items or an empty state. Selecting a card stores its ID and shows the read-only `IssueDetail`.
 - **Tests and contrast:** `src/utils/filters.test.js` tests empty and matching searches, fields, combinations, and non-mutation; it does not establish case-insensitive search. `src/utils/transactions.js` defines `filterTransactions`, called from `src/pages/TransactionsPage.jsx`; transaction search trims and lowercases its query and compares lowercased merchant/memo fields. These are different workflows, not a shared Support search helper.
 
-### 18–22 min — Validate the map
+### 20–23 min — Validate the map
 
-**Timing:** 4 minutes.
+**Timing:** 3 minutes.
 
 **Objective:** verify claims in source and distinguish observed code from Copilot assumptions.
 
@@ -200,7 +225,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Optional screenshot:** The verified chain with a function definition and call visible.
 
-### 22–32 min — Independent investigation
+### 23–33 min — Independent investigation
 
 **Timing:** 10 minutes.
 
@@ -218,11 +243,11 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Verification:** Circulate and ask learners to show a path and the code supporting a claim. A useful explanation links behavior to evidence, not just a pasted response.
 
-**Troubleshooting / fallback:** If Copilot is unavailable, pair up or use the shared source and verified reference. If a learner falls behind, choose only one worksheet question, ask one follow-up verbally, and verify one claim with a partner; preserve the 32-minute share-out.
+**Troubleshooting / fallback:** If Copilot is unavailable, pair up or use the shared source and verified reference. If a learner falls behind, choose only one worksheet question, ask one follow-up verbally, and verify one claim with a partner; preserve the share-out at section minute 33.
 
 **Optional screenshot:** A learner's source-verified explanation, with permission and no personal data.
 
-### 32–35 min — Share and Checkpoint 01 (Slide 16)
+### 33–36 min — Share and Checkpoint 01 (Slide 16)
 
 **Timing:** 3 minutes.
 
@@ -244,7 +269,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Optional screenshot:** Slide 16 and the source path used to support a learner's answer.
 
-### 35–45 min — First supervised improvement (Slide 17)
+### 36–46 min — First supervised improvement (Slide 17)
 
 **Timing:** 10 minutes. **First we understand the code. Then we make a small, reviewed change.**
 
@@ -284,9 +309,9 @@ Review any untracked files with `git status --short` as well; `git diff` alone d
 
 **Optional screenshot:** Both search terms returning the same case and the reviewed diff or passing test result after a successful rehearsal.
 
-### 45–50 min — Questions and buffer
+### 46–50 min — Questions and buffer
 
-**Timing:** 5 minutes.
+**Timing:** 4 minutes.
 
 **Objective:** resolve issues and reinforce the reusable investigation-and-verification method.
 
