@@ -60,7 +60,13 @@ Use `npm run test:watch` to re-run tests automatically while you work.
 copilot-fundamentals-monabank/
 ├── package.json            # Dependencies and npm commands
 ├── vite.config.js          # Vite and Vitest configuration
-├── WORKSHOP-INSTRUCTOR.md  # Facilitator guidance (not required to run the app)
+├── WORKSHOP-INSTRUCTOR.md  # Instructor guide directory (not required to run the app)
+├── Instructor/             # Facilitator preparation and four demo guides
+│   ├── 00-BEFORE-THE-WORKSHOP.md
+│   ├── 01-DEMO-01-ASK.md
+│   ├── 02-DEMO-02-PLAN.md
+│   ├── 03-DEMO-03-BUILD.md
+│   └── 04-DEMO-04-VERIFY.md
 ├── index.html              # Page shell that loads src/main.jsx
 ├── public/brand/           # Official Octocat images from the Octodex
 └── src/
