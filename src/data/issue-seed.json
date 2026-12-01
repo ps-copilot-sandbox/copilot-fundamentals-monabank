@@ -1,0 +1,110 @@
+[
+  {
+    "id": "SUP-1042",
+    "title": "Disputed transaction at Pixel & Pine Electronics",
+    "description": "A $349.99 charge on Nov 19 for headphones was never delivered. The merchant has not responded to two emails. Customer would like to open a formal dispute.",
+    "category": "Disputes",
+    "priority": "High",
+    "createdAt": "2026-11-26",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1041",
+    "title": "Duplicate charge from Café Octavia",
+    "description": "Two identical $18.40 charges posted on Nov 24 for a single coffee order. The receipt shows one payment. Customer requests the duplicate be reversed.",
+    "category": "Billing",
+    "priority": "High",
+    "createdAt": "2026-11-25",
+    "status": "In Progress"
+  },
+  {
+    "id": "SUP-1040",
+    "title": "Contactless payment declined at Metro Transit",
+    "description": "Tap-to-pay was declined at a transit gate twice this week, although the chip reader works. Card controls show contactless as enabled.",
+    "category": "Cards",
+    "priority": "High",
+    "createdAt": "2026-11-23",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1039",
+    "title": "Missing refund from Northwind Outfitters",
+    "description": "A rain shell bought for $128.50 on Oct 18 was returned in store on Oct 29. The return receipt says the refund was issued, but no credit has appeared.",
+    "category": "Refunds",
+    "priority": "Medium",
+    "createdAt": "2026-11-20",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1038",
+    "title": "Incorrect merchant category for Fresh Fork Market",
+    "description": "Some Fresh Fork Market purchases appear under Dining instead of Groceries in the spending breakdown, which makes the monthly budget look wrong.",
+    "category": "Transactions",
+    "priority": "Low",
+    "createdAt": "2026-11-18",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1036",
+    "title": "Replacement card delivery inquiry",
+    "description": "A replacement debit card was requested on Nov 6 after the chip wore out. Tracking has not updated in five days. Customer asks for a delivery estimate.",
+    "category": "Cards",
+    "priority": "Medium",
+    "createdAt": "2026-11-14",
+    "status": "In Progress"
+  },
+  {
+    "id": "SUP-1035",
+    "title": "Pending deposit from Hubbub Studio",
+    "description": "A $940.00 freelance payment from Hubbub Studio has shown as pending since Nov 27. Customer wants to know when the funds will be available.",
+    "category": "Deposits",
+    "priority": "Medium",
+    "createdAt": "2026-11-28",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1033",
+    "title": "Low-balance notifications not arriving",
+    "description": "Push notifications for low balances stopped arriving after a phone upgrade. Email alerts still work. Notification settings appear to be enabled.",
+    "category": "Notifications",
+    "priority": "Low",
+    "createdAt": "2026-11-09",
+    "status": "In Progress"
+  },
+  {
+    "id": "SUP-1032",
+    "title": "Unexpected service fee in October",
+    "description": "A $12.00 monthly maintenance fee posted on Oct 30 even though the account meets the minimum balance for a fee waiver.",
+    "category": "Fees",
+    "priority": "Medium",
+    "createdAt": "2026-11-02",
+    "status": "Open"
+  },
+  {
+    "id": "SUP-1031",
+    "title": "Unexpected service fee in September",
+    "description": "A $12.00 maintenance fee posted on Sep 30. The fee was reversed on Oct 3 after the waiver was confirmed.",
+    "category": "Fees",
+    "priority": "Medium",
+    "createdAt": "2026-10-01",
+    "status": "Resolved"
+  },
+  {
+    "id": "SUP-1029",
+    "title": "Travel notice for Seattle trip",
+    "description": "Customer asked to add a travel notice for Aug 12 through Aug 24 so card purchases in Seattle are not flagged as suspicious.",
+    "category": "Cards",
+    "priority": "Low",
+    "createdAt": "2026-08-08",
+    "status": "Resolved"
+  },
+  {
+    "id": "SUP-1027",
+    "title": "Question about savings interest rate",
+    "description": "Customer asked whether the High-Yield Savings APY changed in July. Confirmed the rate is 4.10% APY and shared the rate history.",
+    "category": "Accounts",
+    "priority": "Low",
+    "createdAt": "2026-07-15",
+    "status": "Resolved"
+  }
+]

@@ -1,0 +1,153 @@
+.debit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1.586;
+  width: 100%;
+  max-width: 440px;
+  padding: clamp(18px, 4%, 26px);
+  border-radius: 22px;
+  overflow: hidden;
+  isolation: isolate;
+  color: #ecfdf5;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(110, 231, 183, 0.55), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(4, 120, 87, 0.75), transparent 60%),
+    linear-gradient(135deg, #0b3b2d 0%, #06231b 45%, #030f0b 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 30px 60px -24px rgba(16, 185, 129, 0.45),
+    0 18px 40px -20px rgba(0, 0, 0, 0.9);
+  transition: transform 600ms var(--ease-out), filter 400ms;
+}
+
+/* A soft moving sheen across the card surface */
+.debit-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.12) 45%, transparent 60%);
+  transform: translateX(-60%);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.debit-card:hover {
+  transform: perspective(900px) rotateX(4deg) rotateY(-6deg) translateY(-4px);
+}
+
+.debit-card:hover::after {
+  transform: translateX(60%);
+}
+
+.debit-card__waves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: 0.6;
+}
+
+.debit-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.debit-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.debit-card__logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #bdf7e0);
+  overflow: hidden;
+}
+
+.debit-card__logo img {
+  width: 28px;
+  transform: translateY(2px);
+}
+
+.debit-card__chip {
+  width: 46px;
+  height: 34px;
+  margin-top: auto;
+  border-radius: 8px;
+  background:
+    linear-gradient(90deg, transparent 32%, rgba(0, 0, 0, 0.25) 33%, transparent 34%, transparent 65%, rgba(0, 0, 0, 0.25) 66%, transparent 67%),
+    linear-gradient(0deg, transparent 47%, rgba(0, 0, 0, 0.25) 48%, transparent 52%),
+    linear-gradient(135deg, #f8e7b0, #c9a55a 50%, #f3dc9a);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+}
+
+.debit-card__number {
+  margin: 14px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 0.7rem + 1.2vw, 1.35rem);
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.debit-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.debit-card__label {
+  display: block;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(236, 253, 245, 0.6);
+}
+
+.debit-card__value {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.debit-card__network {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  color: rgba(236, 253, 245, 0.92);
+}
+
+.debit-card--frozen {
+  filter: saturate(0.25) brightness(0.85);
+}
+
+.debit-card__frost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, rgba(186, 230, 253, 0.22), rgba(186, 230, 253, 0.06));
+  backdrop-filter: blur(3px);
+  color: #e0f2fe;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  animation: fade-in 400ms var(--ease-out);
+}
