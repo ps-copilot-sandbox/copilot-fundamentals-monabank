@@ -214,7 +214,7 @@ Summarize our reviewed plan as four concise, ordered implementation steps, showi
 **Fallback plan outline (instructor-authored, not Copilot output):** identify `App.jsx` as the shared-state owner; inspect `SupportPage.jsx` and the detail/list components; plan a callback and accessible status control; consider a testable update helper or equivalent; preserve case data, search, filters, and derived counts; decide invalid-ID/status and filtered-detail behavior; verify with focused tests and a manual UI workflow. Use this outline only to keep the discussion moving, review it with learners, and save the resulting approved plan for Demo 03.
 
 > [!TIP]
-> Before delivery, run this demo end to end in your own environment to confirm Copilot's planning behavior, the timing, and the handoff of the approved plan to Demo 03.
+> **Key takeaway for learners:** a reviewed plan is a shared agreement about scope, files, and acceptance criteria. Keeping it intact gives Demo 03 a clear target and makes the implementation easier to review.
 
 ---
 

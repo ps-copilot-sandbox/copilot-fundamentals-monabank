@@ -57,7 +57,7 @@ The three blocks are **0–5: introduction (Slides 10–13)**, **5–40: Demo 01
 | 47–49 | 16 | 4: confirm the improvement |
 | 49–50 | 16 | 5: Checkpoint 01B and transition |
 
-These are delivery targets; confirm them during your practice run. **Slide 14 labels the live demonstration as 18 minutes.** This guide's 35-minute instructional block adds setup, application and repository orientation, source verification, and independent practice around that live exploration; the live mapping prompt itself is scheduled for seven minutes. Follow the 35-minute allocation so the section still totals 50 minutes.
+These are delivery targets. **Slide 14 labels the live demonstration as 18 minutes.** This guide's 35-minute instructional block adds setup, application and repository orientation, source verification, and independent practice around that live exploration; the live mapping prompt itself is scheduled for seven minutes. Follow the 35-minute allocation so the section still totals 50 minutes.
 
 The Slide 16 change is only case-insensitive Support search, not status editing. Later, **Demo 02 (Slide 23)** plans support-case status editing, **Demo 03 (Slide 30)** implements the reviewed plan, and **Demo 04 (Slide 35)** reviews, tests, and documents it.
 

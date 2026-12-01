@@ -253,7 +253,7 @@ Use only results supported by actual commands, file changes, and observations in
 **Verification / recovery:** Check each artifact against what actually exists. If tests, build, UI checks, notes, or documentation are incomplete, label them as such and record the next step. A separate fallback working copy is useful only after it has been prepared and verified; do not publish completed solutions to the starter's `main` branch. When presenting the artifact, show a few clear examples—meaningful test coverage, observed passing output, the feature, or the handoff—rather than everything at once.
 
 > [!TIP]
-> Before delivery, run the full verification flow in your own environment: the implemented feature, test and build results, browser and keyboard checks, and timing. If you want a fallback working copy, prepare and verify it then; keep it private and do not publish its completed solution to the starter's `main` branch. Until it has been created and verified, do not claim that it exists or works.
+> **Key takeaway for learners:** a feature is ready to share only when its tests, build, and user workflow have been observed to work and its documentation matches that evidence. Anything not yet verified should be labeled clearly in the take-home handoff.
 
 #### Optional: present the take-home artifact (Slide 36)
 

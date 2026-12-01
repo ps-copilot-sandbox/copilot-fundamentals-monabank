@@ -1,6 +1,6 @@
 # 🧰 Before the Workshop
 
-Prepare the environment, preserve the starter, and practice the connected demonstrations before delivery.
+Prepare the environment, preserve the starter, and confirm everything learners need is ready before the workshop begins.
 
 **Guides:** **[Before the Workshop](00-BEFORE-THE-WORKSHOP.md)** · [Demo 01: Ask](01-DEMO-01-ASK.md) · [Demo 02: Plan](02-DEMO-02-PLAN.md) · [Demo 03: Build](03-DEMO-03-BUILD.md) · [Demo 04: Verify](04-DEMO-04-VERIFY.md)
 
@@ -88,7 +88,7 @@ Prepare and practice in advance; do not make participants install everything dur
 
    `git status --short` should be empty; stop and inspect any changes before tagging. If `baseline` already exists, inspect it with `git show --no-patch baseline` rather than moving it. Do not assume the public repository's latest commit will always be the same baseline.
 6. Stop the reference clone's server with `Ctrl+C`. Keep that clone pristine and create a separate delivery clone using [Checkpoints and restoring](#checkpoints-and-restoring). In the new delivery folder run `npm ci`, `npm test`, `npm run build`, and `npm run dev`. Open the URL printed by this server and open **this delivery folder** in Copilot; use this same clone for the live improvement. Recheck the two Support searches and the read-only status there.
-7. Do a full practice run of the sequence in your delivery environment. Confirm Copilot access, response times, setup, and timing: the 50-minute section allows five minutes for introductory slides, 35 minutes for Demo 01, and ten minutes for the checkpoint and improvement, as described in [Demo 01's timing note](01-DEMO-01-ASK.md#section-02-timing--50-minutes-total). Results from a practice run help you prepare, but always observe the live results during delivery rather than presenting earlier ones as current.
+7. Confirm Copilot access and response times in the workshop environment, and review the timing: the 50-minute section allows five minutes for introductory slides, 35 minutes for Demo 01, and ten minutes for the checkpoint and improvement, as described in [Demo 01's timing note](01-DEMO-01-ASK.md#section-02-timing--50-minutes-total). During the workshop, show the results you observe live rather than presenting earlier ones as current.
 
 ---
 

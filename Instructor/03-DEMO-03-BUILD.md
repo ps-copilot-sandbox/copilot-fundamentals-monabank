@@ -315,7 +315,7 @@ Preserve the unresolved questions for Demo 04. If evidence is insufficient, labe
 **Verification / recovery:** Help participants who are behind pair with someone progressing; preserve their work and clearly distinguish a fallback copy from their own. If time is short, carry incomplete items into Demo 04 rather than skipping verification.
 
 > [!TIP]
-> Before delivery, run this demo end to end in your own environment to confirm agent behavior, permissions, timing, the implementation, and any separately prepared fallback checkpoint.
+> **Key takeaway for learners:** delegating to an agent does not delegate responsibility. Supervise its actions, inspect what changed, and carry open questions into verification rather than declaring the work finished.
 
 ---
 
