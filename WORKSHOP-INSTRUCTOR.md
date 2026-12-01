@@ -14,7 +14,7 @@ The baseline app is intentionally complete and polished, with **three gaps reser
 
 ## Before the workshop
 
-Prepare and rehearse in advance; do not make participants install everything during the three-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
+Prepare and rehearse in advance; do not make participants install everything during the four-minute setup overview. Ask them to prepare Git, Node.js, the repository, and the GitHub Copilot App beforehand where practical. They need Copilot access and, for installation, network access to the npm registry. Mona Bank needs no database, API key, or banking account.
 
 1. Open the public [Mona Bank repository](https://github.com/ps-copilot-sandbox/copilot-fundamentals-monabank). From a parent directory where `mona-bank-baseline` does not already exist, clone it and check the tools:
 
@@ -49,42 +49,48 @@ Prepare and rehearse in advance; do not make participants install everything dur
 
    `git status --short` should be empty; stop and inspect any changes before tagging. If `baseline` already exists, inspect it with `git show --no-patch baseline` rather than moving it. Do not assume the public repository's latest commit will always be the same baseline.
 6. Stop the reference clone's server with `Ctrl+C`. Keep that clone pristine and create a separate delivery clone using **Checkpoints and restoring**. In the new delivery folder run `npm ci`, `npm test`, `npm run build`, and `npm run dev`. Open the URL printed by this server and open **this delivery folder** in Copilot; use this same clone for the live improvement. Recheck the two Support searches and the read-only status there.
-7. Rehearse the full sequence and prepare screenshots of a repository map, a source-verified flow, and the successful search improvement. These are rehearsal artifacts, not pre-existing results. Confirm Copilot access, response times, setup, and the timing against the current slides. Allow approximately five minutes for the initial slides within the 50-minute section, leaving 45 minutes for the demonstration and activities. If any printed slide duration conflicts, flag it for review; do not silently change the presentation.
+7. Rehearse the full sequence and prepare screenshots of a repository map, a source-verified flow, and the successful search improvement. These are rehearsal artifacts, not pre-existing results. Confirm Copilot access, response times, setup, and timing: the 50-minute section allows five minutes for introductory slides, 35 minutes for Demo 01, and ten minutes for the checkpoint and improvement. Flag the Slide 14 duration mismatch described below for later presentation review.
 
 ---
 
-## Demo 01 — Understand and explore
+## Section 02 — Collaborate with Copilot
 
-**Goal:** teach a repeatable way to investigate an unfamiliar repository with Copilot, verify its explanations, and only then make a small supervised improvement. Mona Bank is the default example; with another suitable repository, substitute its setup, entry point, one observable feature, evidence, and a comparably small improvement.
+**Goal:** teach a repeatable way to investigate an unfamiliar repository with Copilot, verify its explanations, and only then make a small supervised improvement. Mona Bank is the default example; with another suitable repository, substitute its setup, entry point, one observable feature, evidence, and a comparably small improvement. Demo 01 and Checkpoint 01 are read-only; the required search improvement starts only on Slide 16.
 
 ### Section 02 timing — 50 minutes total
 
-The initial slides take approximately **5 minutes**, leaving **45 minutes** for the demo, learner activities, and buffer. All activity headings below use elapsed time from the start of Section 02, not from the start of the demo.
+The three blocks are **0–5: introduction (Slides 10–13)**, **5–40: Demo 01 (Slide 14)**, and **40–50: Checkpoint 01 and the supervised improvement (Slides 15–16)**. That is exactly **5 + 35 + 10 = 50 minutes**; there is no separate buffer. All times below are elapsed from the start of Section 02.
 
-| Section elapsed | Demo elapsed | Activity | Slide / focus |
-| --- | --- | --- | --- |
-| 0–5 | — | Initial instructional slides | Interaction styles, conversation, and better requests |
-| 5–8 | 0–3 | Get the project and show setup | Preparation walkthrough |
-| 8–11 | 3–6 | Tour Mona Bank | Browser behavior |
-| 11–14 | 6–9 | Orient in an unfamiliar repository | Purpose, structure, and evidence |
-| 14–20 | 9–15 | Live repository-mapping prompt | Slide 15: Demo 01 — Understand the Starter |
-| 20–23 | 15–18 | Validate the map in source | Slide 15: read-only verification |
-| 23–33 | 18–28 | Independent worksheet investigation | Read-only practice |
-| 33–36 | 28–31 | Discuss findings and Checkpoint 01 | Slide 16: I Understand the Code |
-| 36–46 | 31–41 | First supervised improvement | Slide 17: case-insensitive Support search |
-| 46–50 | 41–45 | Questions, troubleshooting, and buffer | Recovery and next steps |
+| Section time | Slide | Activity |
+| --- | --- | --- |
+| 0–5 | 10–13 | Introduction: interaction styles, conversation, and better requests |
+| 5–9 | 14 | Get the project, show its structure, and introduce setup |
+| 9–12 | 14 | Tour the running application |
+| 12–17 | 14 | Orient in an unfamiliar repository |
+| 17–24 | 14 | Run the live repository-mapping prompt |
+| 24–29 | 14 | Verify the map and trace the Support workflow |
+| 29–39 | 14 | Independent worksheet investigation |
+| 39–40 | 14 | Share one observation and transition |
+| 40–41 | 15 | Checkpoint 01: confirm understanding |
+| 41–43 | 16 | A: demonstrate the search problem |
+| 43–45 | 16 | B: ask Copilot to propose a solution |
+| 45–47 | 16 | C: review and approve implementation |
+| 47–49 | 16 | D: inspect and verify the change |
+| 49–50 | 16 | E: Checkpoint 01B and recap |
 
-These are delivery targets, not rehearsed timings. Cover the existing Section 02 slides on interaction styles, conversational collaboration, and better requests in the first five minutes, then reinforce those concepts during the demo. Slide 15 is read-only, Slide 16 checks understanding, and the first code change belongs to Slide 17. Compare the table with the actual deck during rehearsal; any different printed duration requires review. This guide does not change the presentation or later demonstration objectives.
+These are delivery targets, not rehearsed timings. **Slide 14 currently labels the live demonstration as 18 minutes.** This guide's expanded 35-minute instructional block includes setup, application and repository orientation, live Copilot exploration, source verification, and independent practice; its live mapping prompt is scheduled for seven minutes. The slide label and this allocation do not match: flag the mismatch for later PowerPoint review. Do not edit the presentation here.
 
-### 0–5 min — Initial instructional slides
+The Slide 16 change is only case-insensitive Support search, not status editing. Later, **Demo 02 (Slide 23)** plans support-case status editing, **Demo 03 (Slide 30)** implements the reviewed plan, and **Demo 04 (Slide 35)** reviews, tests, and documents it.
 
-**Timing:** Approximately 5 minutes within the 50-minute Section 02; this is before the 45-minute demo.
+### 0–5 min — Initial instructional slides (Slides 10–13)
+
+**Timing:** 5 minutes within the 50-minute Section 02.
 
 **Objective:** introduce interaction styles, conversational collaboration, and the ingredients of an effective request.
 
 **Say:** “Choose an interaction style that fits your goal, give Copilot useful context and a clear task, and refine the conversation with focused follow-up questions. We will verify its answers before asking it to change anything.”
 
-**Show / Do:** Present the existing introductory Section 02 slides covering these concepts. Transition to the prepared repository before beginning Slide 15; do not add another slide segment later.
+**Show / Do:** Present Slides 10–13 covering these concepts. Transition to the prepared repository and Slide 14; do not add another slide segment later.
 
 **Copy-ready prompt or command:** No prompt or command is needed for this introduction; the live prompt appears in the repository-mapping activity.
 
@@ -94,19 +100,19 @@ These are delivery targets, not rehearsed timings. Cover the existing Section 02
 
 **Verification:** Ask: “What can you do when Copilot's first answer is unclear?” Look for a focused follow-up and verification.
 
-**Troubleshooting / fallback:** If slides take longer than expected, keep the section within 50 minutes by shortening examples or buffer, rather than silently extending it; note any timing mismatch for review.
+**Troubleshooting / fallback:** If slides take longer than expected, shorten examples within the existing schedule rather than silently extending the section. Record any timing mismatch for review; there is no separate buffer.
 
 **Optional screenshot:** An introductory slide that illustrates conversational collaboration, if useful in rehearsal.
 
-### 5–8 min — Get the project
+### 5–9 min — Get the project (Slide 14)
 
-**Timing:** 3 minutes; environment setup is completed before class.
+**Timing:** 4 minutes; environment setup is completed before class.
 
 **Objective:** recognize how to obtain, prepare, and open the same project in a browser and Copilot.
 
 **Say:** “A clone includes Git history and supports branches, diffs, and checkpoints, which are useful when we change code. A ZIP is a snapshot without that history; it is fine for reading, but we would need to initialize Git or obtain a clone to use Git checkpoints. Today I'll show the workflow rather than wait for a fresh installation.”
 
-**Show / Do:** Open the public repository, its README, and **Code** menu. Point to clone and **Download ZIP**. In the prepared clone's terminal, show the current directory and versions; point to the install, test, build, and dev commands in the README. Show the running browser tab, then open the same folder in the GitHub Copilot App and identify its repository/file view and conversation. UI labels can vary by version.
+**Show / Do:** Open the public [Mona Bank repository](https://github.com/ps-copilot-sandbox/copilot-fundamentals-monabank), its README, and **Code** menu. Point to clone and **Download ZIP**. Show the local repository tree, including `src/`, `public/`, and `package.json`. In the prepared delivery clone's terminal, show the current directory and versions; point to the install, test, build, and dev commands in the README. Show the running browser tab, then open the same folder in the GitHub Copilot App and identify its repository/file view and conversation. UI labels can vary by version.
 
 **Copy-ready command:** Show the commands in **Before the workshop**; the live check can be:
 
@@ -121,11 +127,11 @@ npm --version
 
 **Verification:** Ask: “What does a clone give us that a ZIP does not, and which local folder should Copilot open?” A correct answer mentions Git history/checkpoints and the folder containing `package.json`.
 
-**Troubleshooting / fallback:** If a participant cannot install or run the app, have them follow the instructor's shared browser and source; pair them with a working participant for the worksheet. Resolve Node, network, or permissions after the session or during buffer. If Copilot opens the wrong folder, select the folder containing `package.json` and confirm it can read `src/App.jsx`; do not assume GitHub URL access means the local folder is open.
+**Troubleshooting / fallback:** If a participant cannot install or run the app, have them follow the instructor's shared browser and source; pair them with a working participant for the worksheet. Resolve Node, network, or permissions after the session or while others continue. If Copilot opens the wrong folder, select the folder containing `package.json` and confirm it can read `src/App.jsx`; do not assume GitHub URL access means the local folder is open.
 
 **Optional screenshot:** GitHub **Code** menu and the README commands.
 
-### 8–11 min — Tour the application
+### 9–12 min — Tour the application (Slide 14)
 
 **Timing:** 3 minutes.
 
@@ -147,9 +153,9 @@ npm --version
 
 **Optional screenshot:** Support list with a case detail open.
 
-### 11–14 min — Orient before prompting
+### 12–17 min — Orient before prompting (Slide 14)
 
-**Timing:** 3 minutes.
+**Timing:** 5 minutes.
 
 **Objective:** practice the initial questions experienced developers ask and relate interaction styles to the task.
 
@@ -169,9 +175,9 @@ npm --version
 
 **Optional screenshot:** Repository tree beside `package.json` and `index.html`.
 
-### 14–20 min — Live repository map (Slide 15)
+### 17–24 min — Live repository map (Slide 14)
 
-**Timing:** 6 minutes; strictly read-only.
+**Timing:** 7 minutes; strictly read-only.
 
 **Objective:** model a useful request and an iterative conversation, not a one-shot answer.
 
@@ -191,7 +197,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Verification:** A vague tree with no responsibilities, an invented backend/API, missing paths, unsupported claims, or an instruction to edit files is inadequate. Ask Copilot to cite the relevant source, open it, and compare. If an answer is too broad, narrow to the Support flow or a single function; ask for plain-language clarification. Treat confidence as a claim, not proof.
 
-**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use a previously rehearsed map or the reference below, clearly label it as a fallback, and continue; reserve troubleshooting for 46–50. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
+**Troubleshooting / fallback:** If Copilot cannot access the intended repository, confirm the local folder and access, then ask it to open `src/App.jsx`; do not paste private material into another service. If it is slow, use a previously rehearsed map or the reference below, clearly label it as a fallback, and continue within the scheduled time. If no file references appear, use follow-up F; if a claim is wrong, correct it with the source and ask Copilot to revise.
 
 **Optional screenshot:** The repository map returned during rehearsal, with its referenced paths visible.
 
@@ -203,9 +209,9 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 - **Display and interaction:** `SupportPage` passes filters and `updateFilter` to `IssueFilters`; `IssueFilters` passes the query to `SearchField`, whose input change sends the new value back through `onChange`. The parent updates state, React renders again, and the page passes `visibleIssues` to `IssueList`, which displays `IssueCard` items or an empty state. Selecting a card stores its ID and shows the read-only `IssueDetail`.
 - **Tests and contrast:** `src/utils/filters.test.js` tests empty and matching searches, fields, combinations, and non-mutation; it does not establish case-insensitive search. `src/utils/transactions.js` defines `filterTransactions`, called from `src/pages/TransactionsPage.jsx`; transaction search trims and lowercases its query and compares lowercased merchant/memo fields. These are different workflows, not a shared Support search helper.
 
-### 20–23 min — Validate the map
+### 24–29 min — Validate the map (Slide 14)
 
-**Timing:** 3 minutes.
+**Timing:** 5 minutes.
 
 **Objective:** verify claims in source and distinguish observed code from Copilot assumptions.
 
@@ -225,7 +231,7 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Optional screenshot:** The verified chain with a function definition and call visible.
 
-### 23–33 min — Independent investigation
+### 29–39 min — Independent investigation (Slide 14)
 
 **Timing:** 10 minutes.
 
@@ -239,97 +245,222 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Expected result:** Each learner has a discovery, one follow-up question, and a source location or other evidence to share; responses will differ.
 
-**Learner participation:** Investigate independently or pair with someone; verify a claim in a file, note any uncertainty, and complete the short reflection.
+**Learner participation:** Choose two or three prompts, ask at least one follow-up, and independently verify a claim in a source file. Note any uncertainty and complete the short reflection; participants with access problems can work alongside a partner.
 
 **Verification:** Circulate and ask learners to show a path and the code supporting a claim. A useful explanation links behavior to evidence, not just a pasted response.
 
-**Troubleshooting / fallback:** If Copilot is unavailable, pair up or use the shared source and verified reference. If a learner falls behind, choose only one worksheet question, ask one follow-up verbally, and verify one claim with a partner; preserve the share-out at section minute 33.
+**Troubleshooting / fallback:** If Copilot is unavailable, pair up or use the shared source and verified reference. If a learner falls behind, start with one worksheet question, ask one follow-up verbally, and verify one claim with a partner; mark the remaining investigation as incomplete and preserve the share-out at section minute 39.
 
 **Optional screenshot:** A learner's source-verified explanation, with permission and no personal data.
 
-### 33–36 min — Share and Checkpoint 01 (Slide 16)
+### 39–40 min — Share and transition (Slide 14)
 
-**Timing:** 3 minutes.
+**Timing:** 1 minute.
 
-**Objective:** check understanding, not memorization or code changes.
+**Objective:** connect an independently verified discovery to the checkpoint.
 
-**Say:** “Share what you discovered and how you checked it. We care about the relationship between the pieces more than recalling exact filenames.”
+**Say:** “Share one useful thing you learned and the source you checked. We care more about the relationships than memorizing filenames.”
 
-**Show / Do:** Invite one or two brief discoveries, then show Slide 16. Confirm learners can explain Mona Bank's purpose, identify its entry point, locate the Support files and filtering, describe case data flow, and ask a useful follow-up. No edits at this checkpoint.
+**Show / Do:** Invite one brief observation and point to the source file that supports it. Transition to Slide 15 without modifying code.
 
-**Copy-ready prompt:** As an example follow-up, ask: `Where is filterIssues defined and where is it called?`
+**Copy-ready prompt:** If useful, offer this example follow-up: `Where is filterIssues defined and where is it called?`
 
-**Expected result:** Learners can describe fictional banking, `index.html` → `main.jsx` → `App`, and seed data → page/filter helper → list/cards in their own words, with a way to locate the relevant code.
+**Expected result:** Participants hear a claim and its evidence, such as a `filterIssues` call in `SupportPage`.
 
-**Learner participation:** Share one finding and its evidence, or give a verbal answer with a partner.
+**Learner participation:** Share a finding or compare it with a partner's.
 
-**Verification:** Ask two or three: “What does Mona Bank do, and where would you start looking at how it starts?” “How does a support case get from sample data to the screen, and where is it filtered?” “What follow-up would help verify a claim you are unsure about?” Look for reasoning and a verification strategy, not memorized paths.
+**Verification:** Ask the speaker how the cited code supports their observation.
 
-**Troubleshooting / fallback:** If the chain is unclear, trace one link together using the instructor reference. If time is tight, take one answer aloud and have participants identify the remaining links with a partner.
+**Troubleshooting / fallback:** If no one is ready, show one link in the verified reference above and invite learners to finish checking their own findings later.
 
-**Optional screenshot:** Slide 16 and the source path used to support a learner's answer.
+**Optional screenshot:** The source path supporting a participant's observation, with permission.
 
-### 36–46 min — First supervised improvement (Slide 17)
+### 40–41 min — Checkpoint 01 (Slide 15)
 
-**Timing:** 10 minutes. **First we understand the code. Then we make a small, reviewed change.**
+**Timing:** 1 minute; read-only.
 
-**Objective:** demonstrate proposal, human review, implementation, and verification of one bounded behavior.
+**Objective:** check understanding, not memorization. No code changes occur during Demo 01 or Checkpoint 01.
 
-**Say:** “The Support search currently treats capitalization as significant. We will first ask for a plan without edits, review it, then explicitly ask Copilot to proceed. Whatever approval controls your environment uses, we are responsible for reviewing the plan and the resulting changes.”
+**Say:** “In your own words: what does Mona Bank do, where does it start, and how does a Support case reach the screen? Point to the filtering logic, tell us how you checked a Copilot claim, and suggest one follow-up question.”
 
-**Show / Do:** In Support, clear all filters and search `refund`, then `Refund`: the baseline shows one case, then none. Show Slide 17. Submit prompt 1 below; review before proceeding. Check the proposal targets `matchesSearch` in `src/utils/filters.js`, compares query and title/description/ID without changing displayed text, preserves empty search and category/priority/status filtering, and suggests focused tests. Reject unrelated changes, status editing, or a broad rewrite. Inspect the actual source if the proposed approach is unclear. Only after reviewing it, send prompt 2; then inspect the diff.
+**Show / Do:** Show Slide 15. Ask learners to point to or describe the entry point, relevant Support files, the data flow, and the place where filtering happens. Accept navigation to a file rather than exact filename recall.
 
-**Copy-ready prompt 1 — propose; do not edit:**
+**Copy-ready prompt:** For an example of a meaningful follow-up: `Where is filterIssues defined and where is it called?`
+
+**Expected result:** Learners can explain that Mona Bank is a fictional banking app; locate `index.html` → `src/main.jsx` → `src/App.jsx`; and trace `src/data/issue-seed.json` → `App.jsx` → `SupportPage` → `filterIssues` in `src/utils/filters.js` → `IssueList`/`IssueCard`. They can locate these Support files, cite at least one source-verified claim, and formulate a useful follow-up.
+
+**Learner participation:** Respond aloud or point to the relevant files and evidence in a partner's view.
+
+**Verification:** Listen for purpose, startup, data flow, filtering, a checked claim, and a follow-up; assess reasoning and the ability to locate evidence, not filename memorization.
+
+**Troubleshooting / fallback:** If the chain is unclear, point to one link in the verified reference and mark any remaining uncertainty for follow-up. Do not make edits or extend Section 02.
+
+**Optional screenshot:** Slide 15 with a source path used to support an answer.
+
+### 41–50 min — First supervised improvement (Slide 16)
+
+**Timing:** 9 minutes: demonstrate the problem (2), request a proposal (2), review and approve implementation (2), verify (2), and complete Checkpoint 01B (1).
+
+**Objective:** complete the required, supervised improvement to make Support-case text search case-insensitive. **First we understand the code. Then we make a small, reviewed change.** Work in the prepared delivery clone, not the pristine public starter. The result, Copilot's response, and timing must be observed during rehearsal and delivery; none is guaranteed.
+
+#### A — Demonstrate the existing problem (41–43 min)
+
+**Timing / objective:** 2 minutes to connect the observed behavior to the search logic just investigated.
+
+**Say:** “We traced Support search to `matchesSearch`. Let's first observe a real usability problem: users shouldn't need to guess capitalization to find the same case.”
+
+**Show / Do:**
+
+1. Open the running Mona Bank application at the URL printed by Vite and select **Support**.
+2. Clear the query and set category, priority, and status to their **All** options.
+3. Enter `refund`: the starter should show one case, `SUP-1039`.
+4. Replace it with `Refund`: the starter should show zero cases and the empty state.
+5. Explain that the current comparisons in `src/utils/filters.js` are case-sensitive; the two inputs express the same search to a user but yield different results.
+
+**Copy-ready prompt or command:** No Copilot prompt yet; enter `refund` and `Refund` in the Support search field.
+
+**Expected result:** The baseline demonstrates one result versus zero, with the other filters cleared.
+
+**Learner participation:** Repeat the two searches or follow the shared browser; predict which function will need attention.
+
+**Verification:** Confirm the visible result count and case, then point to the case-sensitive `includes` calls in `matchesSearch`.
+
+**Troubleshooting / fallback:** If the counts differ, reset all filters, confirm the intended baseline and running delivery clone, and inspect `matchesSearch`. Do not describe the baseline as verified until observed. If a learner cannot run the app, pair them with someone who can and note any independent verification still outstanding.
+
+#### B — Ask Copilot to propose a solution (43–45 min)
+
+**Timing / objective:** 2 minutes to request a focused plan without edits.
+
+**Say:** “Let's ask for the smallest change and a verification plan before allowing implementation.”
+
+**Show / Do:** In the GitHub Copilot App, confirm the delivery clone is active and submit the prompt below. Read the proposal rather than accepting edits. Expect Copilot to identify `matchesSearch` in `src/utils/filters.js`, its `filterIssues` caller, the Support page, and relevant tests such as `src/utils/filters.test.js`. A focused approach compares normalized search text with normalized title, description, and ID without altering stored or displayed data. It should preserve the existing empty-query and other filter behavior rather than refactor unrelated code.
+
+**Copy-ready prompt:**
 
 ```text
-In the Mona Bank Support page, searching for `refund` finds a case, but searching for `Refund` does not. I want the search to be case-insensitive while preserving the existing UI, layout, and other filtering behavior. Inspect the current implementation, identify the smallest appropriate change, explain which files and tests would be affected, and propose an implementation plan. Do not modify any files yet. Wait for my approval.
+We've just explored the Mona Bank repository and traced the Support search functionality. I noticed that searching `refund` finds one support case, while searching `Refund` finds none. I want to make Support-case search case-insensitive. Inspect the existing implementation, identify the smallest appropriate change, and explain which files and functions are involved. Preserve the existing interface, layout, original case-title capitalization, case-ID searching, empty-search behavior, and category, priority, and status filters. Do not modify any files yet. First explain your proposed approach and how we should verify it, then wait for my approval.
 ```
 
-**Copy-ready prompt 2 — implement only after review:**
+**Expected result:** A source-backed plan identifies the case-sensitive comparison and focused verification, without making changes. This is the desired response, not an invented Copilot result.
+
+**Learner participation:** Identify the file and one behavior the plan must preserve.
+
+**Verification:** Compare the proposal with `matchesSearch` and the existing tests. Check `git status --short` and `git diff` if needed to ensure the proposal stage stayed read-only.
+
+**Troubleshooting / fallback:** If Copilot lacks repository access, reopen the delivery folder and inspect the source together. If it is slow or omits paths, use the verified reference and ask for the specific file; do not treat an unreviewed proposal as approved. If edits appear early, stop and inspect them without discarding anyone's work.
+
+#### C — Review and approve implementation (45–47 min)
+
+**Timing / objective:** 2 minutes to review the plan, explicitly approve it, and begin the implementation.
+
+**Say:** “A plausible suggestion is not approval. We will check the scope and preserved behavior before asking Copilot to proceed.”
+
+**Show / Do:** Review the proposal against this checklist:
+
+- It fixes the actual case-sensitive comparison, focusing on Support search logic and focused tests.
+- Original case data and displayed capitalization remain unchanged; case-ID searching and an empty query continue to work.
+- Category, priority, and status filters remain intact; Transactions search, status editing, layout, and other application behavior are untouched.
+- The proposed verification includes mixed-case searches and regression checks.
+
+Only after reviewing the proposal, send the approval prompt below. Copilot permission prompts and approval controls vary by environment; the instructor must review the proposal and resulting modifications whether or not a separate approval dialog appears.
+
+**Copy-ready approval prompt:**
 
 ```text
-Proceed with the reviewed case-insensitive Support search improvement. Keep the change focused, preserve the existing category, priority, and status filters, and avoid modifying unrelated application behavior. Add or adjust focused tests where appropriate. When finished, explain the changes and show how I can verify them.
+Proceed with the reviewed case-insensitive Support search improvement. Make the smallest appropriate code change, preserve all existing filtering behavior, and add or update focused tests where useful. Avoid unrelated refactoring. When finished, summarize the files changed and explain how to verify the result.
 ```
 
-**Expected result:** After a successful implementation, both `refund` and `Refund` show the same case, while the UI and other filters retain their behavior. The exact diff and Copilot response depend on the session; these outcomes require live rehearsal. Status remains read-only and belongs to later demonstrations.
+**Expected result:** Copilot makes a focused change and summarizes the affected files and verification steps; the instructor has not yet declared it successful.
 
-**Learner participation:** Before approving, propose one risk or test; after implementation, review a changed line and compare the two searches. Participants may follow the instructor if they are not ready to edit.
+**Learner participation:** Identify one scope or regression risk before the instructor approves; follow the implementation in their own delivery clone or on the shared screen.
 
-**Verification:** Inspect the diff, including `src/utils/filters.js` and any focused tests in `src/utils/filters.test.js`; look for normalization of both sides, unchanged original display strings, and no unrelated UI or status edits. With all filters reset, check `refund` and `Refund` yield the same `SUP-1039`; try `sup-1041`, an empty query, and a nonmatching query. With `refund`, set category to `Refunds`, priority to `Medium`, and status to `Open`: the case remains; change status filter to `Resolved`: it disappears. Reset filters. Run:
+**Verification:** Inspect the proposal before approval and, when available, the resulting diff. Look for comparison-only normalization of both query and searched fields, not changes to original case data or unrelated files.
+
+**Troubleshooting / fallback:** If the proposal is broad or unclear, ask Copilot to narrow it before approval. If implementation is still running or requires a permission decision, wait for the actual result rather than assuming success; keep the checkpoint incomplete if it cannot be reviewed in the allotted time.
+
+#### D — Verify the implementation (47–49 min)
+
+**Timing / objective:** 2 minutes to inspect the diff, test the user-visible behavior and a filter, and run automated tests.
+
+**Say:** “The change is not complete because Copilot says it is. We will inspect it and check the behavior ourselves.”
+
+**Show / Do:**
+
+1. Review the code diff and status. Inspect `src/utils/filters.js`, focused tests such as `src/utils/filters.test.js`, and any other changed or untracked files; check that case data and unrelated behavior are untouched.
+2. Return to the running application and Support page. With category, priority, and status set to **All**, search `refund`; confirm `SUP-1039` appears. Search `Refund`; confirm the **same case** appears.
+3. Clear the query and confirm the full list returns. Set category to `Refunds` and verify the filter still works; then reset it.
+4. Run `npm test` and inspect the actual result and failures, if any. The old baseline tests can pass without testing case-insensitivity; review the new focused tests for mixed-case title, description, and ID, empty search, and existing filter combinations.
+
+If time permits after these checks, try `sup-1041` and a nonmatching query. With `refund`, category `Refunds`, priority `Medium`, and status `Open`, the case should remain; changing the status filter to `Resolved` should remove it. Reset filters afterwards.
+
+**Copy-ready commands** from the delivery clone:
 
 ```bash
+git status --short
 git diff --stat
 git diff
+git diff --cached
 npm test
 ```
 
-Review any untracked files with `git status --short` as well; `git diff` alone does not display them. The baseline's existing tests can pass without checking case-insensitive matching, so verify the new focused tests cover mixed-case title, description and ID as well as existing filter combinations and empty search. Run `npm run build` if time permits or immediately after the session. A `demo-01` commit/tag is an optional later checkpoint for continuing the subsequent demos; create it only after review, with the instructor's normal Git workflow.
+`git diff` does not show untracked files; inspect any such paths reported by `git status`. Run `npm run build` during rehearsal or after the section if it cannot fit here.
 
-**Troubleshooting / fallback:** If Copilot proposes edits before approval, do not accept them; inspect the workspace and return to the plan. If a test fails, read the failure, inspect the diff, and ask Copilot to explain it before deciding on a focused correction; do not claim success or disable tests. If time runs out, show a rehearsed diff or describe the intended verification without claiming it was performed. To restart, use a fresh clone of the tagged baseline as described under **Checkpoints and restoring**; preserve the current work first.
+**Expected result:** Both query variants return `SUP-1039`, clearing returns the full list, the chosen filter behaves as before, and tests pass. Treat these as targets until actually observed during rehearsal and delivery.
 
-**Optional screenshot:** Both search terms returning the same case and the reviewed diff or passing test result after a successful rehearsal.
+**Learner participation:** Independently compare the two queries, review a changed line, and check a filter or test result in a working delivery clone; discuss what the evidence means.
 
-### 46–50 min — Questions and buffer
+**Verification:** Confirm the same case appears for both searches, original display capitalization remains, the list and filter behave correctly, and the test runner reports success. Do not infer success from a proposed change, old test results, or a screenshot.
 
-**Timing:** 4 minutes.
+**Troubleshooting / fallback:** If results differ, reset the filters, confirm Vite is serving the edited clone, and inspect the comparison and diff. If a test fails, read the failure and ask Copilot to explain it before making a focused correction; do not disable tests or claim success. If time or access prevents verification, mark the improvement and Checkpoint 01B incomplete; a rehearsed screenshot may illustrate the target but is not proof of the live result.
 
-**Objective:** resolve issues and reinforce the reusable investigation-and-verification method.
+**Optional screenshot:** After an actually successful rehearsal, capture both searches returning the same case and the reviewed diff or passing test result.
 
-**Say:** “Start with purpose and entry point, trace one feature, ask focused follow-ups, verify in source, and only then propose a small change.”
+#### E — Checkpoint 01B and recap (49–50 min)
 
-**Show / Do:** Return to a question from the worksheet or an unresolved setup/test issue. If the demo ran long, use this window to finish review or verification without moving the later demonstrations into this section. Identify a next action for any unresolved issue.
+**Timing / objective:** 1 minute to confirm a small, reviewed improvement and distinguish this checkpoint from Checkpoint 01.
 
-**Copy-ready prompt:** Use follow-up H below to identify next questions, or run `npm test` if the change still needs verification.
+**Say:** “We explored the repository first, identified a real usability problem, asked Copilot for a focused proposal, reviewed it before implementation, and then inspected and verified the change.”
 
-**Expected result:** Learners leave with a repeatable approach; incomplete setup or verification is explicitly identified rather than presented as successful.
+**Show / Do:** Ask learners to point to their reviewed search change and one independent verification. Checkpoint 01B is separate from the read-only Checkpoint 01 on Slide 15.
 
-**Learner participation:** Ask one question, share one verification technique, or identify what they will investigate next.
+**Copy-ready prompt or command:** No new prompt is required; refer to the reviewed diff and `npm test` result from Step D.
 
-**Verification:** Ask: “What would you do if Copilot's explanation conflicts with the code?” Expect checking the relevant source and asking Copilot to correct its claim.
+**Expected result:** Each participant has **one small, reviewed, working improvement that they understand and have independently verified**. Only say this has been achieved when the change and verification were actually observed; otherwise identify the missing step.
 
-**Troubleshooting / fallback:** Pair blocked learners for the next activity, record issues for later help, and use a fresh baseline clone if necessary. Do not erase work to recover time.
+**Learner participation:** Explain one change and how they independently checked it; learners without a working clone should report what still needs verification.
 
-**Optional screenshot:** A verified explanation or successful test result only if actually produced.
+**Verification:** Confirm the proposal was reviewed, the diff was inspected, both searches and a filter were checked, and the test result was observed. Do not equate watching a screenshot with independent verification.
+
+**Troubleshooting / fallback:** If implementation or verification is incomplete, say so and record the next action without extending the 50-minute section. Preserve the work before any recovery; do not erase it to meet the schedule.
+
+**Optional screenshot:** Capture the completed checkpoint only after the actual change and verification succeed.
+
+#### Preserve or restore after delivery
+
+After review, in the **delivery clone**, an instructor may preserve the completed state as a local checkpoint for later demos. First inspect the status, both unstaged and staged changes, and any existing checkpoint:
+
+```bash
+git status --short
+git diff
+git diff --cached
+git tag -l demo-01
+```
+
+If unrelated work is staged, do not continue to commit it. If the tag already exists, inspect it rather than moving it, and choose a different checkpoint name if needed. The example stages the expected helper and existing test file; adjust the paths if the reviewed focused tests are elsewhere. Inspect the staged changes before committing:
+
+```bash
+git add src/utils/filters.js src/utils/filters.test.js
+git diff --cached
+```
+
+Only when the staged diff contains exactly the reviewed work, create the checkpoint:
+
+```bash
+git commit -m "Complete Demo 01 Support search"
+git tag demo-01
+```
+
+The commit and tag are local unless deliberately shared. To restore the original starter without overwriting work, create a **new clone** from the pristine clone's verified `baseline` tag as described in [Checkpoints and restoring](#checkpoints-and-restoring); keep the delivery clone and its uncommitted work. A ZIP has no Git history or tags: retain an untouched extracted copy and make a separate working copy instead.
 
 ### Follow-up prompt library
 
@@ -398,6 +529,21 @@ Based on our investigation so far, what are the three most useful questions I sh
 ```
 
 **Purpose / expected answer:** Practice prioritizing gaps; expect three contextual questions with reasons, not claims that uninspected behavior is known. **Facilitate:** Let learners choose one and explain why it matters.
+
+<details>
+<summary>Previously used improvement prompts (reference only)</summary>
+
+The required Slide 16 walkthrough uses the exact prompts in Steps B and C above. These earlier variants are retained for reference, not as additional timed activities.
+
+```text
+In the Mona Bank Support page, searching for `refund` finds a case, but searching for `Refund` does not. I want the search to be case-insensitive while preserving the existing UI, layout, and other filtering behavior. Inspect the current implementation, identify the smallest appropriate change, explain which files and tests would be affected, and propose an implementation plan. Do not modify any files yet. Wait for my approval.
+```
+
+```text
+Proceed with the reviewed case-insensitive Support search improvement. Keep the change focused, preserve the existing category, priority, and status filters, and avoid modifying unrelated application behavior. Add or adjust focused tests where appropriate. When finished, explain the changes and show how I can verify them.
+```
+
+</details>
 
 ---
 
