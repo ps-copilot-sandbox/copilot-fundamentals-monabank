@@ -72,15 +72,19 @@ The three blocks are **0–5: introduction (Slides 10–13)**, **5–40: Demo 01
 | 29–39 | 14 | Independent worksheet investigation |
 | 39–40 | 14 | Share one observation and transition |
 | 40–41 | 15 | Checkpoint 01: confirm understanding |
-| 41–43 | 16 | A: demonstrate the search problem |
-| 43–45 | 16 | B: ask Copilot to propose a solution |
-| 45–47 | 16 | C: review and approve implementation |
-| 47–49 | 16 | D: inspect and verify the change |
-| 49–50 | 16 | E: Checkpoint 01B and recap |
+| 41–42 | 16 | 1: show the problem |
+| 42–44 | 16 | 2: ask Copilot for help |
+| 44–47 | 16 | 3: review and apply the suggestion |
+| 47–49 | 16 | 4: confirm the improvement |
+| 49–50 | 16 | 5: Checkpoint 01B and transition |
 
 These are delivery targets, not rehearsed timings. **Slide 14 currently labels the live demonstration as 18 minutes.** This guide's expanded 35-minute instructional block includes setup, application and repository orientation, live Copilot exploration, source verification, and independent practice; its live mapping prompt is scheduled for seven minutes. The slide label and this allocation do not match: flag the mismatch for later PowerPoint review. Do not edit the presentation here.
 
 The Slide 16 change is only case-insensitive Support search, not status editing. Later, **Demo 02 (Slide 23)** plans support-case status editing, **Demo 03 (Slide 30)** implements the reviewed plan, and **Demo 04 (Slide 35)** reviews, tests, and documents it.
+
+**Ask — this section:** explore existing code, ask questions and follow up, understand a small problem, review a simple suggestion, then apply and confirm the improvement. No formal implementation plan, acceptance-criteria document, or risk assessment is required for this small change.
+
+**Plan — next section:** scope a larger feature, identify affected components and files, develop a structured implementation approach, define acceptance criteria and validation steps, and review the plan before implementation. Build then delegates that reviewed plan to an agent; Verify thoroughly tests, reviews, and documents the result. Those later stages are not part of this supervised search exercise.
 
 ### 0–5 min — Initial instructional slides (Slides 10–13)
 
@@ -299,13 +303,13 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 ### 41–50 min — First supervised improvement (Slide 16)
 
-**Timing:** 9 minutes: demonstrate the problem (2), request a proposal (2), review and approve implementation (2), verify (2), and complete Checkpoint 01B (1).
+**Timing:** 9 minutes: show the problem (1), ask for help (2), review and apply (3), confirm (2), and complete Checkpoint 01B (1).
 
-**Objective:** complete the required, supervised improvement to make Support-case text search case-insensitive. **First we understand the code. Then we make a small, reviewed change.** Work in the prepared delivery clone, not the pristine public starter. The result, Copilot's response, and timing must be observed during rehearsal and delivery; none is guaranteed.
+**Objective:** complete the required, supervised improvement to make Support-case text search case-insensitive through **Ask → Review → Apply → Confirm**. Work in the prepared delivery clone, not the pristine public starter. Keep this conversational: no formal plan or multi-file implementation exercise. Rehearse the timing and observe the actual results rather than assuming success.
 
-#### A — Demonstrate the existing problem (41–43 min)
+#### Step 1 — Show the problem (41–42 min)
 
-**Timing / objective:** 2 minutes to connect the observed behavior to the search logic just investigated.
+**Timing / objective:** 1 minute to connect the observed behavior to the search logic just investigated.
 
 **Say:** “We traced Support search to `matchesSearch`. Let's first observe a real usability problem: users shouldn't need to guess capitalization to find the same case.”
 
@@ -327,109 +331,98 @@ I'm new to this repository and have no prior knowledge of how it works. Act as a
 
 **Troubleshooting / fallback:** If the counts differ, reset all filters, confirm the intended baseline and running delivery clone, and inspect `matchesSearch`. Do not describe the baseline as verified until observed. If a learner cannot run the app, pair them with someone who can and note any independent verification still outstanding.
 
-#### B — Ask Copilot to propose a solution (43–45 min)
+#### Step 2 — Ask Copilot for help (42–44 min)
 
-**Timing / objective:** 2 minutes to request a focused plan without edits.
+**Timing / objective:** 2 minutes to ask for a small, understandable suggestion without edits.
 
-**Say:** “Let's ask for the smallest change and a verification plan before allowing implementation.”
+**Say:** “Describe what you see and ask for help with one small change. We want to understand the suggestion before applying it, not ask for a formal plan.”
 
-**Show / Do:** In the GitHub Copilot App, confirm the delivery clone is active and submit the prompt below. Read the proposal rather than accepting edits. Expect Copilot to identify `matchesSearch` in `src/utils/filters.js`, its `filterIssues` caller, the Support page, and relevant tests such as `src/utils/filters.test.js`. A focused approach compares normalized search text with normalized title, description, and ID without altering stored or displayed data. It should preserve the existing empty-query and other filter behavior rather than refactor unrelated code.
+**Show / Do:** In the GitHub Copilot App, confirm the delivery clone is active and submit the prompt below. Read the suggested change in `matchesSearch` in `src/utils/filters.js`. Explain why this beginner prompt works: it describes an observable problem and desired outcome, constrains unrelated changes, asks for a small suggestion with an explanation, and keeps the learner responsible for review.
 
 **Copy-ready prompt:**
 
 ```text
-We've just explored the Mona Bank repository and traced the Support search functionality. I noticed that searching `refund` finds one support case, while searching `Refund` finds none. I want to make Support-case search case-insensitive. Inspect the existing implementation, identify the smallest appropriate change, and explain which files and functions are involved. Preserve the existing interface, layout, original case-title capitalization, case-ID searching, empty-search behavior, and category, priority, and status filters. Do not modify any files yet. First explain your proposed approach and how we should verify it, then wait for my approval.
+On the Mona Bank Support page, searching for 'refund' finds a case, but searching for 'Refund' finds nothing. Help me understand why this happens and suggest the smallest code change to make the search case-insensitive. Keep the existing layout, data, and other filters unchanged. Show me the specific change you recommend and briefly explain why it works. Don't modify any files until I've reviewed your suggestion.
 ```
 
-**Expected result:** A source-backed plan identifies the case-sensitive comparison and focused verification, without making changes. This is the desired response, not an invented Copilot result.
+**Expected result:** Copilot explains the case-sensitive comparison and shows a localized suggested change, without editing files. No formal implementation plan is needed.
 
-**Learner participation:** Identify the file and one behavior the plan must preserve.
+**Learner participation:** Identify the suggested change and ask a follow-up if its purpose is unclear.
 
-**Verification:** Compare the proposal with `matchesSearch` and the existing tests. Check `git status --short` and `git diff` if needed to ensure the proposal stage stayed read-only.
+**Verification:** Compare the suggestion with `matchesSearch`; it should address the actual comparison and remain unapplied until reviewed.
 
-**Troubleshooting / fallback:** If Copilot lacks repository access, reopen the delivery folder and inspect the source together. If it is slow or omits paths, use the verified reference and ask for the specific file; do not treat an unreviewed proposal as approved. If edits appear early, stop and inspect them without discarding anyone's work.
+**Troubleshooting / fallback:** If Copilot lacks repository access, reopen the delivery folder. If the answer is broad or unclear, ask it to focus only on `matchesSearch` and explain the specific change. If edits appear early, stop and inspect them without discarding anyone's work.
 
-#### C — Review and approve implementation (45–47 min)
+#### Step 3 — Review and apply the suggestion (44–47 min)
 
-**Timing / objective:** 2 minutes to review the plan, explicitly approve it, and begin the implementation.
+**Timing / objective:** 3 minutes to understand the suggestion, apply it, and review the resulting diff.
 
-**Say:** “A plausible suggestion is not approval. We will check the scope and preserved behavior before asking Copilot to proceed.”
+**Say:** “Comparing temporary copies in the same letter case lets `refund` and `Refund` match the same text without changing how the original case is displayed. Let's check that the suggestion does only that.”
 
-**Show / Do:** Review the proposal against this checklist:
+**Show / Do:** Inspect the suggested change in the actual search logic. Confirm it compares the query and searched fields consistently, preserves original data and displayed capitalization, and leaves case-ID search, empty search, and category/priority/status filters intact. Reject unrelated refactoring, layout changes, Transactions search changes, or status editing. If the suggestion is satisfactory, send the simple follow-up below and inspect the resulting diff in the app or with `git diff`.
 
-- It fixes the actual case-sensitive comparison, focusing on Support search logic and focused tests.
-- Original case data and displayed capitalization remain unchanged; case-ID searching and an empty query continue to work.
-- Category, priority, and status filters remain intact; Transactions search, status editing, layout, and other application behavior are untouched.
-- The proposed verification includes mixed-case searches and regression checks.
+If Copilot requests permission, read the request before approving it. Permission behavior varies by environment; review the suggestion and the resulting change even if no separate dialog appears.
 
-Only after reviewing the proposal, send the approval prompt below. Copilot permission prompts and approval controls vary by environment; the instructor must review the proposal and resulting modifications whether or not a separate approval dialog appears.
-
-**Copy-ready approval prompt:**
+**Copy-ready follow-up:**
 
 ```text
-Proceed with the reviewed case-insensitive Support search improvement. Make the smallest appropriate code change, preserve all existing filtering behavior, and add or update focused tests where useful. Avoid unrelated refactoring. When finished, summarize the files changed and explain how to verify the result.
+Apply that small change. Keep the rest of the application unchanged, and show me what you modified.
 ```
 
-**Expected result:** Copilot makes a focused change and summarizes the affected files and verification steps; the instructor has not yet declared it successful.
+**Expected result:** Copilot applies the small reviewed change and shows what it modified; success still needs confirmation.
 
-**Learner participation:** Identify one scope or regression risk before the instructor approves; follow the implementation in their own delivery clone or on the shared screen.
+**Learner participation:** Explain why the comparison fixes the problem, then review the changed lines in their delivery clone or with a partner.
 
-**Verification:** Inspect the proposal before approval and, when available, the resulting diff. Look for comparison-only normalization of both query and searched fields, not changes to original case data or unrelated files.
+**Verification:** Match the resulting diff to the suggestion and confirm there are no unrelated edits. Use `git status --short` to find changed or untracked files; if changes are staged, also inspect `git diff --cached`.
 
-**Troubleshooting / fallback:** If the proposal is broad or unclear, ask Copilot to narrow it before approval. If implementation is still running or requires a permission decision, wait for the actual result rather than assuming success; keep the checkpoint incomplete if it cannot be reviewed in the allotted time.
+**Troubleshooting / fallback:** Ask a focused follow-up if a changed line is unclear. If extra files or unrelated edits appear, stop and review them rather than accepting them blindly. If the change is still running or awaiting permission, do not assume it has completed.
 
-#### D — Verify the implementation (47–49 min)
+#### Step 4 — Confirm the improvement (47–49 min)
 
-**Timing / objective:** 2 minutes to inspect the diff, test the user-visible behavior and a filter, and run automated tests.
+**Timing / objective:** 2 minutes to confirm the visible result and an existing filter; run relevant existing tests if time permits.
 
 **Say:** “The change is not complete because Copilot says it is. We will inspect it and check the behavior ourselves.”
 
 **Show / Do:**
 
-1. Review the code diff and status. Inspect `src/utils/filters.js`, focused tests such as `src/utils/filters.test.js`, and any other changed or untracked files; check that case data and unrelated behavior are untouched.
-2. Return to the running application and Support page. With category, priority, and status set to **All**, search `refund`; confirm `SUP-1039` appears. Search `Refund`; confirm the **same case** appears.
-3. Clear the query and confirm the full list returns. Set category to `Refunds` and verify the filter still works; then reset it.
-4. Run `npm test` and inspect the actual result and failures, if any. The old baseline tests can pass without testing case-insensitivity; review the new focused tests for mixed-case title, description, and ID, empty search, and existing filter combinations.
+1. Return to the running Support page. With category, priority, and status set to **All**, search `refund`; confirm `SUP-1039` appears. Search `Refund`; confirm the **same case** appears.
+2. Clear the query and confirm the full list returns.
+3. Set category to `Refunds` and verify the filter still works; then reset it.
+4. If time permits, run the relevant existing tests below and inspect the actual result. Do not claim tests pass unless they have been run.
 
-If time permits after these checks, try `sup-1041` and a nonmatching query. With `refund`, category `Refunds`, priority `Medium`, and status `Open`, the case should remain; changing the status filter to `Resolved` should remove it. Reset filters afterwards.
-
-**Copy-ready commands** from the delivery clone:
+**Copy-ready command** from the delivery clone, if time permits:
 
 ```bash
-git status --short
-git diff --stat
-git diff
-git diff --cached
-npm test
+npm test -- src/utils/filters.test.js
 ```
 
-`git diff` does not show untracked files; inspect any such paths reported by `git status`. Run `npm run build` during rehearsal or after the section if it cannot fit here.
+These existing helper tests do not establish case-insensitive behavior by themselves; the browser checks still matter. Do not turn this activity into test-suite design or a multi-file change. Thorough testing, review, and documentation belong to the later Verify stage.
 
-**Expected result:** Both query variants return `SUP-1039`, clearing returns the full list, the chosen filter behaves as before, and tests pass. Treat these as targets until actually observed during rehearsal and delivery.
+**Expected result:** Both queries return `SUP-1039`, clearing returns the full list, and the chosen filter behaves as before. Report the actual test outcome if tests ran, or say they were not run.
 
-**Learner participation:** Independently compare the two queries, review a changed line, and check a filter or test result in a working delivery clone; discuss what the evidence means.
+**Learner participation:** Repeat the searches and filter check in a working delivery clone and explain what they observed.
 
-**Verification:** Confirm the same case appears for both searches, original display capitalization remains, the list and filter behave correctly, and the test runner reports success. Do not infer success from a proposed change, old test results, or a screenshot.
+**Verification:** Confirm the same case appears for both searches, original capitalization remains, and the list and filter behave correctly. Do not infer success from Copilot's explanation or a screenshot.
 
-**Troubleshooting / fallback:** If results differ, reset the filters, confirm Vite is serving the edited clone, and inspect the comparison and diff. If a test fails, read the failure and ask Copilot to explain it before making a focused correction; do not disable tests or claim success. If time or access prevents verification, mark the improvement and Checkpoint 01B incomplete; a rehearsed screenshot may illustrate the target but is not proof of the live result.
+**Troubleshooting / fallback:** If results differ, reset the filters, confirm Vite is serving the edited clone, and inspect the comparison together. If an existing test fails, read the failure and ask Copilot to explain it; do not disable it or claim success. If the result cannot be confirmed, mark Checkpoint 01B incomplete and preserve the work for follow-up.
 
 **Optional screenshot:** After an actually successful rehearsal, capture both searches returning the same case and the reviewed diff or passing test result.
 
-#### E — Checkpoint 01B and recap (49–50 min)
+#### Step 5 — Checkpoint 01B and transition (49–50 min)
 
-**Timing / objective:** 1 minute to confirm a small, reviewed improvement and distinguish this checkpoint from Checkpoint 01.
+**Timing / objective:** 1 minute to confirm the small improvement and naturally introduce the Plan stage. Checkpoint 01B is separate from the read-only Checkpoint 01 on Slide 15.
 
-**Say:** “We explored the repository first, identified a real usability problem, asked Copilot for a focused proposal, reviewed it before implementation, and then inspected and verified the change.”
+**Say:** “We just used Copilot to understand unfamiliar code and make a small improvement. That worked because the change was focused and easy to review. But what happens when a request is bigger, touches several files, or introduces new functionality? That's where planning becomes valuable. Let's explore that next.”
 
-**Show / Do:** Ask learners to point to their reviewed search change and one independent verification. Checkpoint 01B is separate from the read-only Checkpoint 01 on Slide 15.
+**Show / Do:** Point to the reviewed search change and confirmed browser result, then transition to Demo 02's planning activity for support-case status editing. Do not introduce or implement that feature here.
 
-**Copy-ready prompt or command:** No new prompt is required; refer to the reviewed diff and `npm test` result from Step D.
+**Copy-ready prompt or command:** No new prompt is needed; use the transition above.
 
-**Expected result:** Each participant has **one small, reviewed, working improvement that they understand and have independently verified**. Only say this has been achieved when the change and verification were actually observed; otherwise identify the missing step.
+**Expected result:** **One small, reviewed, working improvement through conversational collaboration with Copilot.** Only confirm completion when the result was actually observed.
 
-**Learner participation:** Explain one change and how they independently checked it; learners without a working clone should report what still needs verification.
+**Learner participation:** Explain the small change and how they confirmed it; report any unfinished work.
 
-**Verification:** Confirm the proposal was reviewed, the diff was inspected, both searches and a filter were checked, and the test result was observed. Do not equate watching a screenshot with independent verification.
+**Verification:** Confirm the suggestion was understood, the diff was reviewed, and both searches and a filter were checked. If tests were skipped, say so; do not equate a skipped test run with a passing one.
 
 **Troubleshooting / fallback:** If implementation or verification is incomplete, say so and record the next action without extending the 50-minute section. Preserve the work before any recovery; do not erase it to meet the schedule.
 
@@ -446,10 +439,10 @@ git diff --cached
 git tag -l demo-01
 ```
 
-If unrelated work is staged, do not continue to commit it. If the tag already exists, inspect it rather than moving it, and choose a different checkpoint name if needed. The example stages the expected helper and existing test file; adjust the paths if the reviewed focused tests are elsewhere. Inspect the staged changes before committing:
+If unrelated work is staged, do not continue to commit it. If the tag already exists, inspect it rather than moving it, and choose a different checkpoint name if needed. The example stages the expected search helper; adjust the path only if the reviewed change requires it. Inspect the staged change before committing:
 
 ```bash
-git add src/utils/filters.js src/utils/filters.test.js
+git add src/utils/filters.js
 git diff --cached
 ```
 
@@ -529,21 +522,6 @@ Based on our investigation so far, what are the three most useful questions I sh
 ```
 
 **Purpose / expected answer:** Practice prioritizing gaps; expect three contextual questions with reasons, not claims that uninspected behavior is known. **Facilitate:** Let learners choose one and explain why it matters.
-
-<details>
-<summary>Previously used improvement prompts (reference only)</summary>
-
-The required Slide 16 walkthrough uses the exact prompts in Steps B and C above. These earlier variants are retained for reference, not as additional timed activities.
-
-```text
-In the Mona Bank Support page, searching for `refund` finds a case, but searching for `Refund` does not. I want the search to be case-insensitive while preserving the existing UI, layout, and other filtering behavior. Inspect the current implementation, identify the smallest appropriate change, explain which files and tests would be affected, and propose an implementation plan. Do not modify any files yet. Wait for my approval.
-```
-
-```text
-Proceed with the reviewed case-insensitive Support search improvement. Keep the change focused, preserve the existing category, priority, and status filters, and avoid modifying unrelated application behavior. Add or adjust focused tests where appropriate. When finished, explain the changes and show how I can verify them.
-```
-
-</details>
 
 ---
 
