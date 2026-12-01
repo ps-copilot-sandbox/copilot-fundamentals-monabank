@@ -19,7 +19,7 @@ There is no backend or persistent storage. Reloading the page resets simulated c
 
 ## Requirements
 
-- [Node.js](https://nodejs.org) 20.19 or newer (this includes npm)
+- [Node.js](https://nodejs.org) 24 (recommended, includes npm). The locked test runner also supports Node 22.12+ on 22.x and Node 26+.
 - [Git](https://git-scm.com) to clone the repository
 
 No database, cloud account, API key, environment variables, or Docker is needed. After dependency installation, the app works offline.
@@ -92,6 +92,8 @@ copilot-fundamentals-monabank/
 The helpers in `src/utils/` are plain functions with no React code, so they are easy to read and test on their own.
 
 ## Workshop starting point
+
+Follow **Ask → Plan → Build → Verify**: explore the code, plan a change, build it with Copilot, then test, review, and document the result.
 
 Explore the pages, trace one support case from `src/data/issue-seed.json` to the screen, and run `npm test` before making changes. The baseline has 26 unit tests; it does not include browser or end-to-end tests.
 

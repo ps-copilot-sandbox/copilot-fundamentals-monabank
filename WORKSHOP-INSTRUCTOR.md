@@ -525,69 +525,442 @@ Based on our investigation so far, what are the three most useful questions I sh
 
 ---
 
-## Demo 02 — Plan an improvement
+## Section 03 — Guide Context & Plan
 
-**Goal:** learners ask Copilot (for example in plan mode) for an implementation plan **without changing code**, then review it.
+**Slide 18 | 45 minutes total.** The progression is **Ask → Plan → Build → Verify**. The small case-insensitive search improvement from Section 02 needed focused supervision; the next feature crosses shared state and several UI surfaces, so learners will agree on a plan before asking for code.
 
-**Feature to plan:** let users change the status of an existing support case.
+| Section time | Slide | Activity |
+|---|---:|---|
+| 0–4 min | 18 | Introduce the planning objective and connect it to the search improvement. |
+| 4–12 min | 19–20 | Discuss relevant context, source evidence, and avoiding irrelevant information. |
+| 12–16 min | 21 | Explain a plan-first workflow and the human review point. |
+| 16–20 min | 22 | Build a reusable task brief with the class. |
+| 20–42 min | 23 | **Demo 02 — Plan the Next Improvement**: 22 minutes. |
+| 42–45 min | — | Confirm Checkpoint 02 and transition to delegation. |
 
-A good plan should cover:
+### Prepare the class: context and planning (0–20 min)
 
-1. **Relevant files:** `App.jsx` (owns `issues` state, currently read-only: `const [issues] = useState(issueSeed)`), `utils/issues.js` (issue helpers), `SupportPage.jsx`, `IssueDetail.jsx` (read-only drawer), and `IssueCard.jsx`.
-2. **Allowed statuses:** the seed data uses `Open`, `In Progress`, and `Resolved`. Decide whether those are the only allowed values and where the list should live.
-3. **State updates:** the update should return a new array instead of changing the existing one, so React re-renders and the sidebar count and dashboard stay in sync.
-4. **Preserving behavior:** filters, search, summaries, and the open-case badge must keep working. A case that no longer matches the active status filter should disappear from the list.
-5. **Acceptance criteria:** for example, "Changing SUP-1042 to Resolved updates its badge, the Resolved total, and the sidebar count. All other cases are unchanged."
-6. **Tests to write:** see Demo 04.
+**Objective:** choose enough relevant context to produce a reviewable plan, without treating Copilot's first answer as authoritative.
 
-Encourage learners to challenge the plan. For example: What happens with an unknown ID? An invalid status? Should the change persist after reload? (In the baseline, no. Data resets on reload.)
+**Say:** "Our search change was local. Changing case status affects a shared collection, the detail view, filters, and counts. We will first agree on what success means, then ask Copilot to propose how to get there."
 
-**Checkpoint:** save the approved plan, for example as `docs/status-update-plan.md`, and tag `demo-02`.
+**Show / do:** On Slides 19–20, contrast the relevant Support files with unrelated banking pages. On Slide 21, explain that a plan is a proposal, not permission to implement. On Slide 22, introduce **Goal + Code + Constraints + Definition of Done**.
+
+**Copy-ready task template:** Fill the placeholders with the class; it is a brief, not an instruction to edit files.
+
+```text
+Goal: [what users should be able to do]
+Code: [relevant files, data flow, and existing behavior]
+Constraints: [what must be preserved or excluded]
+Definition of Done: [observable behavior and verification]
+Output: a reviewable implementation plan only; do not modify files.
+```
+
+**Participants:** suggest one item for each field and explain why it is relevant. **Expected:** a scoped brief that names the Support state and observable outcomes.
+
+**Verify:** ask which parts of the brief are supported by the repository and which still need investigation. **Troubleshooting:** if the class proposes a database or redesign, return to the local-state constraint. **Optional screenshot:** the completed brief, if readable.
+
+### Demo 02 — Plan the Next Improvement (Slide 23; 22 minutes)
+
+**Learning objective:** use Copilot to develop and critically review a structured implementation plan before changing multiple files. **Deliverable:** a reviewed plan, with **no code modifications** during this demo.
+
+**Instructor preparation:** Start in the delivery working copy from Section 02. In Support, clear the filters and confirm that both `refund` and `Refund` find `SUP-1039` after the earlier search improvement. If it is incomplete, identify that dependency and use a separately prepared checkpoint only if one exists; do not silently claim it was completed. Open the repository and the Copilot experience available to your participants. A planning or read-only mode is useful if available, but mode names and controls vary.
+
+**Existing architecture, verified in the starter:** `src/App.jsx` owns `issues` as `const [issues] = useState(issueSeed)` and has no setter. `src/pages/SupportPage.jsx` receives the collection, filters the list, derives summaries, and selects a case; `IssueList.jsx` and `IssueCard.jsx` present it, while `IssueDetail.jsx` is read-only. `src/utils/issues.js` contains summary helpers; `src/utils/filters.js` contains search and filtering. The sidebar counts cases whose status is not `Resolved`, and the dashboard derives an active-case insight from the same collection. The status filter is **not** a status-editing control.
+
+The starter does **not** contain `updateIssueStatus`. A pure `updateIssueStatus(issues, id, nextStatus)` helper in `src/utils/issues.js` is one possible future design, not a required design or existing function.
+
+#### 1. Identify the change (section time 20–25 min; 5 minutes)
+
+**Say:** "Let's define the outcome and the boundaries before we ask for a solution. What must change, and what must remain exactly as it is?"
+
+**Show / do:** On the Support page, open a case and point out its displayed status; then show the shared state and the read-only detail component. Record the starting Git status and both unstaged and staged diffs so you can compare them after planning:
+
+```bash
+git status --short --branch
+git diff --stat
+git diff
+git diff --cached
+```
+
+An uncommitted Demo 01 search change can legitimately appear here. Preserve it; investigate any unexpected changes rather than discarding them.
+
+**Participants:** complete the task template. **Expected:** allow an existing case to change to `Open`, `In Progress`, or `Resolved`, affecting only that case while preserving all other fields and cases. The detail view, list, filters, Support summaries, navigation count, and earlier case-insensitive search must remain consistent and accessible.
+
+**Verify:** the class explicitly excludes a backend, database, authentication, persistence after reload, extra state-management frameworks, real banking functionality, and unrelated redesign. **Troubleshooting:** if the scope expands, restate those exclusions and observable acceptance criteria. **Optional screenshot:** the scoped task brief.
+
+#### 2. Ask Copilot for a plan (section time 25–33 min; 8 minutes)
+
+**Say:** "Copilot can help us investigate and propose a plan, but we will compare that proposal with the actual code."
+
+**Show / do:** Submit the prompt in the available Copilot chat or planning experience; watch that it investigates rather than editing. If it asks for permission to modify files or execute a command that changes them, stop or decline and clarify that this is planning only.
+
+**Copy-ready prompt:**
+
+```text
+We've finished exploring the Mona Bank repository. I want to plan a new feature before writing code. Right now, users can view Support cases and their statuses but cannot change them. Help me plan a feature that allows users to update an existing case to Open, In Progress, or Resolved. Inspect the relevant source files and explain how this feature should fit into the current architecture. Create a structured implementation plan covering the files and components involved, implementation steps, acceptance criteria, important edge cases, and how we should test the result. Preserve existing search, filters, summaries, navigation counts, and unrelated case data. Use the existing React state structure without adding a backend or persistent storage. Clearly distinguish existing code from functionality that would need to be created. Do not modify files or implement code. This is planning only.
+```
+
+**Participants:** identify a cited path and find it in the repository. **Expected:** an ordered proposal tied to real files, explicit acceptance criteria, edge cases, and verification steps—not implemented code.
+
+**Verify:** open at least one referenced file and compare the claim with its contents. **Troubleshooting:** if Copilot invents a file or helper, ask it to cite actual code and label new functionality as proposed. If the response is slow, use the fallback outline below rather than presenting it as Copilot output. **Optional screenshot:** the response showing implementation steps, Mona Bank paths, and acceptance criteria.
+
+#### 3. Review and improve the plan (section time 33–38 min; 5 minutes)
+
+**Say:** "A plan is still generated output. We own the requirements and need to find the assumptions before handing it to an agent."
+
+**Show / do:** Ask the follow-up, then compare its response to the starter and the class's brief.
+
+**Copy-ready prompt:**
+
+```text
+Review your proposed plan against the existing repository. Identify missing requirements, incorrect assumptions, unnecessary changes, dependencies, and important edge cases. Explain any adjustments you recommend before implementation. Do not modify code.
+```
+
+**Participants:** find one missing requirement, questionable assumption, or unnecessary change. **Expected:** the reviewed plan addresses:
+
+- A React state update and callbacks from the state owner to an accessible, keyboard-operable status control in the detail view. A small pure function or equivalent testable logic is acceptable; do not require a particular helper.
+- Only the selected ID changes; other cases and non-status fields remain intact. Existing arrays and objects must not be mutated inappropriately.
+- The three allowed statuses are validated. Agree on and test the behavior for an unknown ID and an invalid status; do not silently assume one policy.
+- Support summaries, list and status filters, the sidebar's non-`Resolved` count, and the dashboard's active-case insight derive consistently from updated shared state. Moving `Open` to `In Progress` does not change the active count; moving either to `Resolved` does.
+- The earlier case-insensitive search remains correct. If an updated case no longer matches the active status filter, it leaves the filtered list; decide explicitly what should happen to an already open detail view. The starter currently selects the detail from the full collection, not the filtered list.
+- Focused tests and manual UI checks cover acceptance criteria and regressions. Local state resets on reload.
+
+**Verify:** trace a proposed callback from the detail view back to `App.jsx`, and ask which requirement proves unrelated data is preserved. **Troubleshooting:** remove unnecessary dependencies, backend or persistence proposals, and unrelated refactoring; add omitted acceptance criteria before approval. **Optional screenshot:** a focused, legible portion of the review.
+
+#### 4. Finalize and carry the plan forward (section time 38–42 min; 4 minutes)
+
+**Say:** "The next agent needs the plan we actually reviewed, not a new feature description or an assumed memory of this chat."
+
+**Show / do:** Request the checklist, inspect it against the agreed decisions, and approve or correct it with the class.
+
+**Copy-ready prompt:**
+
+```text
+Summarize our reviewed plan as an ordered implementation checklist. Include the affected files, intended behavior, acceptance criteria, and verification steps. Make it clear enough for an implementation agent to follow in the next demonstration. Do not implement anything.
+```
+
+**Participants:** check that the final checklist retains the agreed constraints and edge-case decisions. **Expected:** one approved, ordered plan with affected files, acceptance criteria, and verification steps.
+
+**Verify:** copy the **exact approved plan** into a durable note outside the starter repository, or another participant-controlled location, and keep it available for Demo 03. If a new Copilot session is needed, paste the complete approved plan into that session before the implementation prompt. A Git tag records a commit, not an uncommitted plan or other working-tree changes.
+
+**Troubleshooting:** if the checklist dropped a decision, correct it before approving and copying it. For a legible Slide 23 screenshot, use this optional prompt to create a display summary; retain the full approved plan as the handoff:
+
+```text
+Summarize the approved plan for display, keeping its requirements, exclusions, file paths, decisions, acceptance criteria, and verification steps unchanged. Do not modify files.
+```
+
+**Optional screenshot:** capture the compact summary only if the paths, steps, and acceptance criteria remain readable; do not imply that it replaces the full plan.
+
+### Checkpoint 02 and transition (section time 42–45 min)
+
+**Objective / expected:** a reviewed implementation plan with scope, affected files, acceptance criteria, and verification steps; **no code changed during Demo 02**.
+
+**Say:** "We have a plan we can review and hand off. Building is the next stage, and we will still supervise the result."
+
+**Show / do:** Re-run `git status --short --branch`, `git diff`, and `git diff --cached`; compare with the recorded starting state, including untracked files. Confirm the full plan is accessible. **Participants:** name one acceptance criterion and one exclusion.
+
+**Verify / recovery:** if the working tree changed unexpectedly, inspect the diff and preserve the learner's work; do not blindly revert it. Resolve the unintended change with its owner or use a separate known starting copy. **Optional screenshot:** the approved plan, not an assumed implementation.
+
+**Fallback plan outline — instructor-authored, not a validated Copilot response:** identify `App.jsx` as the shared-state owner; inspect `SupportPage.jsx` and the detail/list components; plan a callback and accessible status control; consider a testable update helper or equivalent; preserve case data, search, filters, and derived counts; decide invalid-ID/status and filtered-detail behavior; verify with focused tests and a manual UI workflow. Use this outline only to keep the discussion moving, review it with learners, and save the resulting approved plan for Demo 03.
+
+**Rehearsal:** **TBD — DEMO VALIDATION REQUIRED** for Copilot output, timing, screenshot readability, and the handoff in the delivery environment.
 
 ---
 
-## Demo 03 — Delegate and implement
+## Section 04 — Delegate & Build
 
-**Goal:** learners hand the approved plan to a Copilot agent and review what it changes.
+**Slide 24 | 70 minutes total.** Implement the same reviewed plan, supervise the agent, and leave the result ready—not declared fully verified—for the next section.
 
-The expected result is something like `updateIssueStatus(id, nextStatus)`. It is a pure helper in `src/utils/issues.js` that returns a new list in which only the matching issue's `status` changes. Expect these pieces:
+| Section time | Slide | Activity |
+|---|---:|---|
+| 0–4 min | 24 | Introduce delegation and the implementation objective. |
+| 4–20 min | 25–29 | Discuss agent activity, autonomy, permissions, and supervision. |
+| 20–25 min | 25–29 | Learners identify boundaries and prepare the plan handoff. |
+| 25–55 min | 30 | **Demo 03 — Implement the Reviewed Plan**: 30 minutes. |
+| 55–60 min | 31 | Checkpoint 03: inspect the initial result. |
+| 60–70 min | 31 | Pair review, unresolved questions, and transition to verification. |
 
-- `App.jsx` gets a setter for `issues` and passes an update callback down to `SupportPage`.
-- `IssueDetail.jsx` gets a labeled control (for example a `<select>` or segmented buttons) to choose the new status.
-- The sidebar count, the support stats, and the dashboard's support insight all update automatically because they read the same state.
+### Prepare the class: agent boundaries (0–25 min)
 
-Review with learners:
+**Objective:** distinguish conversational advice from an agent that can inspect files, make changes, and run commands.
 
-- Is the diff small and easy to follow?
-- Are other issues' fields (title, priority, dates) untouched?
-- Does the control have an accessible label and work with the keyboard?
-- Did the agent add anything that wasn't in the plan?
+**Say:** "Delegation changes who does the typing, not who owns the result. An agent can investigate, edit, run checks, encounter errors, and propose broader changes; we supervise its actions and decide what to accept."
 
-**Checkpoint:** commit and tag `demo-03`.
+**Show / do:** Use Slides 25–29 to discuss the available agent experience, scope, commands, and permissions in your environment. Describe where activity and proposed changes appear; do not assume every action produces a separate approval dialog.
+
+**Copy-ready boundary:** "Follow the approved plan; ask before material work outside its scope. Explain significant edits and commands." **Participants:** identify an allowed action and an action that needs human attention. **Expected:** learners can explain why a new dependency, broader access, or unrelated refactoring merits scrutiny.
+
+**Verify:** ask who decides whether the result meets the plan. **Troubleshooting:** if permissions or controls differ from the slides, use the actual environment and explain the difference. **Optional screenshot:** an informative permissions or activity view with sensitive information hidden.
+
+### Demo 03 — Implement the Reviewed Plan (Slide 30; 30 minutes)
+
+**Learning objective:** delegate the exact reviewed status-editing plan while supervising agent activity and retaining responsibility for the result. **Deliverable:** an initial working implementation and human review, not a claim of complete verification.
+
+#### A. Prepare a recoverable working copy (section time 25–30 min; 5 minutes)
+
+**Say:** "Before giving an agent permission to change files, we need to know where we are and how to preserve the work already done."
+
+**Show / do:** In the delivery copy, inspect:
+
+```bash
+pwd
+git rev-parse --show-toplevel
+git status --short --branch
+git remote -v
+git log -1 --oneline
+git diff
+git diff --cached
+```
+
+Confirm this is the intended Mona Bank repository and a separate delivery branch or safe working copy, not a shared production workspace. Confirm the full approved plan is accessible, both `refund` and `Refund` still find `SUP-1039`, and the application runs at the URL printed by `npm run dev`. Never push the completed implementation to the public starter repository's `main` branch.
+
+**Participants:** check their branch/copy, plan, and search improvement. **Expected:** a known starting point and a recoverable copy of the exact current work.
+
+**Verify / recovery:** review changes with their owner. With appropriate permission, a local commit and verified tag such as `demo-01` can capture the reviewed search fix; alternatively preserve a separate backup that includes uncommitted files. A tag on `HEAD` alone does not capture uncommitted changes. Follow **Checkpoints and restoring** below; do not reset or overwrite a learner's work. A ZIP has no Git history: confirm the extracted folder manually and keep a separate backup instead of relying on these Git commands. If the fix, plan, or running app is missing, pause and use a prepared separate copy only if it actually exists. **Optional screenshot:** a cleanly identified branch and reviewed starting diff, with personal paths hidden.
+
+#### B. Delegate the approved plan (section time 30–34 min; 4 minutes)
+
+**Say:** "Here is the plan we approved. The agent may make the planned changes and run initial checks, but it should ask before expanding the work."
+
+**Show / do:** Use the Copilot agent experience available in your environment; no particular model version or permission interface is required. If this is a new session, first paste the **entire exact approved Demo 02 plan** into it and establish that it is the plan to follow. Then submit this prompt unchanged:
+
+```text
+Implement the reviewed Mona Bank support-case status-editing plan from our previous exercise. Follow the approved plan and inspect the current repository before making changes. Users should be able to update an existing support case to Open, In Progress, or Resolved from the case detail view. Use the existing React state and component structure, update only the selected case, and preserve unrelated cases and other case information. Ensure that the Support list, filters, summaries, and open-case navigation count reflect the updated state. Preserve our earlier case-insensitive search improvement. Do not add a backend, persistence, unnecessary dependencies, or unrelated refactoring. You may implement the approved changes and run appropriate initial checks. As you work, explain the significant files you modify, commands you execute, and any issues that require my attention. Ask before making material changes outside the approved scope.
+```
+
+**Participants:** locate the approved plan and identify the agent's allowed scope. **Expected:** the agent begins inspecting the actual repository and implementing that plan, rather than inventing another feature.
+
+**Verify:** confirm that the session can see the full plan and that the request includes the prior search improvement. **Troubleshooting:** if the plan was lost or summarized incorrectly, stop and supply the approved text; do not substitute a new plan. **Optional screenshot:** the handoff and a legible beginning of agent activity.
+
+#### C. Supervise the agent (section time 34–42 min; 8 minutes)
+
+**Say:** "Watch the decisions as well as the final answer. A successful command or plausible-looking change is evidence to inspect, not automatic approval."
+
+**Show / do:** Follow the available activity view or messages. Watch modified files, commands, dependency changes, requests for broader access, failures, and whether the agent stays within the plan. When useful, inspect progress without changing files:
+
+```bash
+git status --short
+git diff --stat
+git diff -- package.json package-lock.json
+```
+
+Also inspect staged or previously committed changes where applicable; a working-tree diff alone may not include them. Permission prompts and the ability to interrupt vary by environment.
+
+**Participants:** predict which file should own the shared update and identify one action they would question. **Expected:** planned, explainable edits and initial checks, with any failure or proposed scope expansion made visible.
+
+**Verify:** compare the changed paths and commands with the approved plan; review any new dependency or network access before allowing it. **Troubleshooting:** pause or decline an unsafe or out-of-scope action using the available controls; ask for an explanation rather than approving blindly. **Optional screenshot:** a readable activity summary or relevant code diff, not a wall of terminal output.
+
+#### D. Correct course if needed (section time 42–47 min; 5 minutes)
+
+**Say:** "When something drifts, we can **Stop → Narrow Scope → Clarify Intent → Verify**. We do not need to manufacture a failure to practice the habit."
+
+**Show / do:** Use the appropriate prompt only if there is an actual issue; otherwise have learners compare progress with the plan. Stop pending unsafe actions first.
+
+**Copy-ready prompts:**
+
+```text
+Pause. Compare the current changes with our approved status-editing plan. Identify anything outside the agreed scope and explain what should be corrected before continuing. Do not perform additional unrelated changes.
+```
+
+```text
+Focus only on the support-case status update and its direct dependencies. Preserve the existing architecture and avoid new libraries or unrelated refactoring. Explain the smallest correction needed.
+```
+
+```text
+Review the current implementation against our approved acceptance criteria. Identify any remaining gaps and address only the issues necessary to complete the planned feature.
+```
+
+**Participants:** describe which part of the correction sequence applies. **Expected:** a specific explanation and the smallest necessary correction, or an explicit statement that no correction was needed.
+
+**Verify:** inspect the resulting diff and rerun affected checks after any correction. **Troubleshooting:** preserve unexpected edits before deciding with their owner what to keep; if recovery would overwrite work, use a separate verified checkpoint or copy instead. **Optional screenshot:** an actual, concise correction conversation, if one occurred.
+
+#### E. Review the initial implementation (section time 47–53 min; 6 minutes)
+
+**Say:** "Let's follow one status change from the control to shared state and then look at what else changes. A working-looking screen is only our first check."
+
+**Show / do:** Open Support, select a case, and use the new control if it exists. Inspect the detail component, callback path, state update, and the changed files:
+
+```bash
+git status --short
+git diff --stat
+git diff
+git diff --cached
+```
+
+If work was committed after the known checkpoint, also compare that checkpoint with `HEAD`. `git status` lists untracked files, but the diffs do not show their contents; open each relevant untracked file in the editor. Check that the control offers `Open`, `In Progress`, and `Resolved`, has an understandable label, and can be operated with the keyboard.
+
+**Participants:** identify the selected case, the shared-state owner, and one expected list, filter, or summary change. **Expected:** the selected case changes, unrelated cases and fields are preserved, and derived displays appear consistent.
+
+**Verify:** trace the selected ID and check that arrays or cases are not mutated inappropriately; compare changes to the approved plan. If the chosen filter no longer matches, the case should leave that list; inspect the plan's decision about the open detail view. **Troubleshooting:** if the update targets the wrong case or the UI breaks, stop and use the course-correction prompts; do not announce success. **Optional screenshot:** the labeled status control or a focused reviewed diff.
+
+#### F. Prepare the handoff (section time 53–55 min; 2 minutes)
+
+**Say:** "We have an initial implementation to inspect more rigorously. What might still fail even if this one click worked?"
+
+**Show / do:** Record an observed gap or verification question alongside the approved plan. **Participants:** name an edge case or regression risk. **Expected:** a specific question for Demo 04, such as an unknown ID, filtering, or keyboard access.
+
+**Verify / recovery:** if the feature is not working, mark the checkpoint incomplete and preserve the actual state; a separately rehearsed fallback may be shown only if one was prepared and identified as such. **Optional screenshot:** a legible control or diff, with no unsupported success claim.
+
+### Checkpoint 03 — Ready for Verification (Slide 31; section time 55–60 min)
+
+**Objective / expected:** an **initial working implementation that has been inspected and is ready for thorough verification**.
+
+**Say:** "Show me the change and the code behind it; then tell me what still needs deeper evidence."
+
+**Show / do:** Demonstrate the status control in the browser and inspect the relevant diff using the commands above. **Participants:** identify one remaining test, accessibility check, or regression risk.
+
+**Verify / recovery:** if the control, state flow, or diff cannot be inspected, report the checkpoint as incomplete. A known-good implementation checkpoint is an optional instructor fallback only after it has actually been created and rehearsed; keep it separate from the public starter. **Optional screenshot:** choose either agent activity or a reviewed diff, plus the status control if each is legible.
+
+### Pair review and transition (section time 60–70 min)
+
+**Objective:** give participants time to compare their own implementation with the approved plan and prepare for verification.
+
+**Say:** "Pair up: explain one change you can trace, and one thing you have not yet proven."
+
+**Show / do:** Display the approved plan beside the diff; participants use `git status --short` and `git diff` in their own copies, including staged/committed changes as appropriate. **Expected:** each pair records an unresolved question rather than treating initial checks as final proof.
+
+**Verify / recovery:** help participants who are behind pair with someone progressing; preserve their work and clearly distinguish a fallback copy from their own. If time is short, carry incomplete items into Demo 04 rather than skipping verification. **Optional screenshot:** the plan and a focused diff, if readable.
+
+**Rehearsal:** **TBD — DEMO VALIDATION REQUIRED** for agent behavior, permissions, timings, the implementation, screenshots, and any separately prepared fallback checkpoint.
 
 ---
 
-## Demo 04 — Verify and take home
+## Section 05 — Verify & Take Home
 
-**Goal:** learners review the change, add tests, explore edge cases, and update documentation.
+**Slide 32 | 35 minutes total.** Review, test, and document the same feature. A generated implementation that looks right is not yet a verified, maintainable result.
 
-Baseline tests live next to the code they test (`src/utils/*.test.js`) and run with `npm test`. Run them in watch mode during the demo with `npm run test:watch`.
+| Section time | Slide | Activity |
+|---|---:|---|
+| 0–3 min | 32 | Introduce verification and take-home ownership. |
+| 3–8 min | 33–34 | Review diffs, happy paths, edge cases, regressions, and limitations. |
+| 8–28 min | 35 | **Demo 04 — Review, Test, and Package**: 20 minutes. |
+| 28–35 min | 36 | Checkpoint 04, take-home artifact, and recap. |
 
-### Tests to write during the demo
+### Prepare the class: evidence and risk (0–8 min)
 
-- A valid status change updates only the selected issue.
-- An unknown issue ID leaves the list unchanged (and doesn't throw).
-- Unrelated issues and other fields of the updated issue are preserved.
-- The original array is not mutated.
-- An invalid status is rejected or ignored, depending on what the plan decided.
-- Search and filter regression checks, including case-insensitive search from Demo 01.
+**Objective:** distinguish a plausible implementation, an automated test result, a manual workflow check, and a documented limitation.
 
-### Documentation updates
+**Say:** "Tests give us evidence about what they actually exercise. We also review the code, try the user workflow, and record what the app does not do."
 
-- Describe the new status control in `README.md`.
-- Optionally add a short "How to change a case's status" section or a CHANGELOG entry.
+**Show / do:** Use Slides 33–34 to discuss code review, happy paths, edge cases, regressions, and risk. The status-update test illustrated on Slide 34 is a **future-state example**, not a test present in the starter.
 
-**Checkpoint:** run `npm test` and `npm run build`, then commit and tag `demo-04`.
+**Copy-ready question:** "Which acceptance criterion does this test prove, and what does it not prove?" **Participants:** suggest one happy path and one edge case. **Expected:** a distinction between the existing Vitest helper tests and UI behavior that still requires verification.
+
+**Verify:** ask whether a passing unit test alone proves the browser workflow. **Troubleshooting:** if learners confuse generated assertions with requirements, return to the approved plan and actual code. **Optional screenshot:** a readable test assertion tied to an acceptance criterion, if one exists after implementation.
+
+### Demo 04 — Review, Test, and Package (Slide 35; 20 minutes)
+
+**Learning objective:** inspect and test the Demo 03 implementation against the approved plan, check regressions and limitations, and prepare an honest take-home handoff. **Deliverable:** verified behavior where evidence exists, focused tests and documentation, with unresolved issues clearly recorded.
+
+#### A. Review the implementation against the plan (section time 8–11 min; 3 minutes)
+
+**Say:** "Before asking for more code, let's inspect what changed and whether it solves the problem we agreed to solve."
+
+**Show / do:** Compare the approved plan with the actual working-tree and staged diffs; inspect `git status --short` for untracked files. If implementation commits exist, also compare the verified pre-implementation checkpoint with `HEAD`; for example, use `git diff demo-01 HEAD` only if that local tag exists and you have verified it. Check `package.json` and `package-lock.json` for unexpected dependency changes.
+
+**Copy-ready prompt:**
+
+```text
+Review our current Mona Bank implementation against the approved support-case status-editing plan. Inspect the actual changes and identify any differences between the requested behavior and what was implemented. Examine correctness, scope, accessibility, shared-state handling, and potential regressions. Reference the changed source files and explain anything that still needs attention. Do not modify files yet.
+```
+
+**Participants:** find an actual changed line and compare it with an acceptance criterion. **Expected:** a source-backed review that identifies gaps, not a blanket approval.
+
+**Verify:** inspect selected-ID handling, immutable state, accessibility, unrelated refactoring, dependencies, and any unexpected data handling or network access; this fictional UI is not a security or authentication system. **Troubleshooting:** challenge incorrect assumptions with source evidence and record any unresolved risk. **Optional screenshot:** a focused, readable diff and its related criterion.
+
+#### B. Review and improve test coverage (section time 11–15 min; 4 minutes)
+
+**Say:** "A useful test expresses the behavior we agreed on. It should not simply repeat whatever the generated implementation happens to do."
+
+**Show / do:** Inspect the existing tests and ask for gaps. The starter uses Vitest with a Node test environment and helper tests in `src/utils/*.test.js`; it does not include browser or end-to-end testing infrastructure.
+
+**Copy-ready prompt:**
+
+```text
+Help me verify the support-case status-editing feature against our original acceptance criteria. Inspect the existing implementation and tests. Identify missing coverage for valid status changes, unknown case IDs, invalid statuses, preservation of unrelated case data, immutability, and regression risks. Also check that the existing Support search and filters remain correct. Recommend focused tests that demonstrate the intended behavior rather than merely reproducing the current implementation.
+```
+
+**Participants:** review proposed assertions against the plan before accepting test changes. **Expected:** coverage for a valid update, unknown ID, invalid status, unchanged unrelated cases and non-status fields, an unmutated original collection, and search/filter regressions. Check actual UI state after an update manually unless suitable UI test tooling has been explicitly approved.
+
+**Verify:** ensure invalid-input assertions match the behavior explicitly agreed in the plan, and that tests would detect a wrong case or mutated original. Do not require a specific helper implementation. After reviewing the recommendations, ask:
+
+```text
+Add only the focused tests we just reviewed against the approved acceptance criteria. Preserve the existing test setup and search behavior; show the test diff and do not change application behavior without discussing it first.
+```
+
+**Troubleshooting:** if a test encodes the wrong behavior, correct the assertion or clarify the plan before accepting it; do not add a testing framework solely to simulate a successful demo. **Optional screenshot:** a short, meaningful test and its assertion.
+
+#### C. Run automated checks (section time 15–18 min; 3 minutes)
+
+**Say:** "Let's run the checks and read the actual output, including any failure. A test count or green result from the starter is not evidence about our new feature."
+
+**Show / do:** From the learner's repository, run:
+
+```bash
+npm test
+npm run build
+npm run dev
+```
+
+`npm test` runs the configured Vitest suite once; `npm run build` makes a production build; `npm run dev` starts the Vite development server and prints its local URL. If the server is already running, reuse it instead of starting another. It remains running until stopped, for example with `Ctrl+C` in its terminal.
+
+**Participants:** read the actual exit status and failure details, and open the printed local URL. **Expected:** observed test and build results, not an assumed count or success.
+
+**Verify:** a failing command remains a failure until corrected and rerun; inspect the relevant error and changed files. **Troubleshooting:** for a failed test, compare the assertion and implementation with the approved behavior before correcting either. For a failed build, inspect the first error and affected file, check dependencies and the Node version, then review the smallest in-scope correction and rerun the build. Do not conceal failures; if checks exceed the allotted time, record their real state and continue with a clearly labeled handoff. **Optional screenshot:** actual successful results only if observed and readable.
+
+#### D. Verify the user workflow (section time 18–24 min; 6 minutes)
+
+**Say:** "Now we will test the user's path, the surrounding counts, and the limitation after a reload."
+
+**Show / do:** In the running learner app:
+
+1. Open Support, clear filters, and choose an existing case. The starter seed has `SUP-1042` as `Open` and high priority; if it was changed earlier, set it back to `Open` first. Record its details, the current Open, Resolved, and High priority summaries, the active-case navigation count, and an unrelated case.
+2. Open the case, change it to `Resolved`, and confirm the detail displays that status. Close the detail and confirm its list card reflects the change.
+3. Check that the Open and High priority summaries and non-`Resolved` navigation count each decrease by one and the Resolved summary increases by one. The total stays unchanged. Check the dashboard's active-case insight if time allows; the sidebar badge may be hidden when the count is zero.
+4. Filter by `Open` and then `Resolved`; the updated case should leave the former list and appear in the latter. Follow the approved decision for any detail view that was open during a filter-changing update.
+5. Confirm the unrelated case and the selected case's non-status fields are unchanged. Test the control's label and keyboard operation, including closing the detail and returning focus.
+6. Clear the status filter and search for `refund` and `Refund`; both should find the same matching Support case after the earlier improvement.
+7. Reload the page. Confirm the local update does **not** persist: the seeded `SUP-1042` returns to `Open`. Other local, unpersisted UI changes also reset.
+
+**Participants:** predict the expected count changes before the click and identify one regression. **Expected:** the observed UI matches the approved plan and the local-state limitation.
+
+**Verify / recovery:** if a count or filter is wrong, trace the shared-state update and derived values; if search regresses, compare with the saved Demo 01 change. Record failures, make only necessary corrections, and rerun affected checks. Never hide a failure to keep the demo moving. **Optional screenshot:** the verified status control and updated display, if the actual result is legible.
+
+#### E. Document and package the result (section time 24–28 min; 4 minutes)
+
+**Say:** "Our take-home documentation should describe what we observed, including what does not persist."
+
+**Show / do:** Request a draft, review it against the actual implementation and command output, and only then apply an accurate update to the **learner's completed working copy**. This is not a change to the public starter's README.
+
+**Copy-ready prompt:**
+
+```text
+Based on the implementation and verification results we have actually observed, draft a concise README update describing the new support-case status-editing functionality. Explain how users interact with it, how to run the application and tests, and the known limitation that changes are local UI state and do not persist after browser reload. Do not claim tests or checks passed unless their results are available. Keep the documentation appropriate for a learner take-home project.
+```
+
+**Participants:** check each claim and correct or remove unsupported ones. **Expected:** a short, accurate feature description, commands, and reload limitation, plus recorded unresolved issues.
+
+**Verify:** inspect `git status --short`, `git diff`, and `git diff --cached`; include committed changes and untracked files as appropriate. Keep the repository map from Demo 01 and the exact reviewed plan from Demo 02 with the learner's take-home handoff, either as companion notes or copies in their own working copy. Do not require a push to a shared repository.
+
+**Troubleshooting:** if documentation claims a check passed without observed evidence, remove the claim or mark it unverified. If time runs out, preserve the work and list missing checks rather than declaring completion. **Optional screenshot:** a concise, accurate README or handoff excerpt.
+
+### Checkpoint 04 — Take-Home Artifact (Slide 36; section time 28–35 min)
+
+**Objective / expected:** a reviewable take-home project containing:
+
+1. The repository map from Demo 01.
+2. The exact reviewed implementation plan from Demo 02.
+3. The working support-case status-editing feature from Demo 03, plus the earlier case-insensitive search improvement.
+4. Appropriate tests and documentation from Demo 04.
+
+**Say:** "We asked, planned, built, and verified. Copilot helped at every stage, but we owned the scope, the evidence, and the final handoff. Use the same cycle on your next task."
+
+**Show / do:** Display the plan, feature, relevant test or result, and documentation; use `git status --short` and `git diff` to show the reviewable state. **Participants:** name one result they verified and one limitation or remaining question.
+
+**Verify / recovery:** check each artifact against what actually exists. If tests, build, UI checks, notes, or documentation are incomplete, label them as such and record the next step. A separate fallback working copy is useful only after rehearsal; do not publish completed solutions to the starter's `main` branch. Choose a small number of legible screenshots—meaningful test coverage, observed passing output, the feature, or the handoff—rather than duplicating tiny screenshots.
+
+**Rehearsal:** **TBD — DEMO VALIDATION REQUIRED** for the implemented feature, test and build results, browser and keyboard checks, timing, and screenshots. Before delivery, prepare and verify a separate fallback working copy after rehearsal; keep it private and do not publish its completed solution to the starter's `main` branch. Until it has been created and verified, do not claim that it exists or works.
 
 ---
 
