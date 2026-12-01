@@ -117,4 +117,6 @@ Mona Bank supports keyboard navigation, shows visible focus outlines, and respec
 
 ## License and branding
 
-The source code is provided for training. Octocat images belong to GitHub, Inc. and are used here only for this training demonstration.
+The original project code is available under the [MIT License](LICENSE).
+
+The MIT License does not cover third-party artwork, GitHub trademarks, or official Octocat assets, including the images in `public/brand/`. Octocat images belong to GitHub, Inc. and are used here only for this training demonstration; they retain their respective ownership and usage restrictions.

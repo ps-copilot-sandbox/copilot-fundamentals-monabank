@@ -45,7 +45,7 @@ Prepare and rehearse in advance; do not make participants install everything dur
    npm --version
    ```
 
-   The project's `package.json` declares Node `>=20.19`, but its locked Vitest version requires Node `^22.12.0 || ^24.0.0 || >=26.0.0`. Use Node 24 for the workshop, or another version satisfying the locked tools. Verify this again if the lockfile changes.
+   The project's `package.json` and locked Vitest version require Node `^22.12.0 || ^24.0.0 || >=26.0.0`. Use Node 24 for the workshop, or another supported version. Verify this again if the lockfile changes.
 2. In this disposable workshop clone, install the locked dependencies, run the baseline tests and production build, and start Vite:
 
    ```bash
