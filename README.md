@@ -2,6 +2,10 @@
 
 Mona Bank is a **fictional digital banking app** for learning and live demonstrations. It has a dashboard, a transaction explorer, accounts and card controls, and a support case tracker, all built with React and Vite.
 
+<p align="center">
+  <img src="docs/images/mona-bank-dashboard.jpg" alt="Mona Bank dashboard showing a simulated total balance, Mona Debit card, monthly cash flow chart, and spending by category" width="900">
+</p>
+
 This repository is the starting point for the **GitHub Copilot Fundamentals** workshop: application code, fictional data, and baseline tests, without completed workshop solutions.
 
 > **Everything in Mona Bank is simulated.** The account holder, balances, cards, transactions, and support cases are made-up sample data stored in this repository. The app never connects to a bank, never asks for real credentials, and cannot move money. Card controls such as "Freeze card" only change what you see during the current browser session.
@@ -68,6 +72,7 @@ copilot-fundamentals-monabank/
 │   ├── 03-DEMO-03-BUILD.md
 │   └── 04-DEMO-04-VERIFY.md
 ├── index.html              # Page shell that loads src/main.jsx
+├── docs/images/            # README screenshots (not bundled with the app)
 ├── public/brand/           # Official Octocat images from the Octodex
 └── src/
     ├── main.jsx            # Entry point: loads fonts and styles, renders <App />
